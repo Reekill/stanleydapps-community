@@ -1,4 +1,7 @@
-param([ValidateSet('internal','direct','store')][string]$Channel='internal')
+param([ValidateSet('internal','direct','store')][string]$Channel='internal',
+      [ValidatePattern('^[A-Fa-f0-9]{40}$')][string]$SigningThumbprint,
+      [switch]$AllowTestCertificate)
+if($AllowTestCertificate -and !$SigningThumbprint){throw 'Specify the test signing certificate thumbprint'}
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Push-Location -LiteralPath $root
@@ -32,6 +35,10 @@ try {
   }
   python scripts/windows-manifest.py $exe $version
   if ($LASTEXITCODE) {throw 'Manifest validation failed'}
+  if ($SigningThumbprint) {
+    & "$PSScriptRoot/bundle-signed-windows.ps1" -Channel $Channel -Thumbprint $SigningThumbprint -AllowTestCertificate:$AllowTestCertificate
+    return
+  }
   npm run tauri -- bundle --ci --bundles msi @argsTauri
   if ($LASTEXITCODE) {throw 'Packaging failed'}
   Write-Host 'Local MSI only. Check Authenticode, installer identity and upgrade path before signing any update.'

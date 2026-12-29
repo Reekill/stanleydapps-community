@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 · local candidate
+
+- Add project-scoped permissions and revocable agent keys for Claude Code and Codex. Existing service monitoring keys stay read-only.
+- Manage linked files, services and checklists. Service control requires an opt-in probe.
+- Sign Windows binaries during bundling and verify the executable inside the MSI when a signing certificate is specified.
+
 ## 0.5.7 · source preview
 
 - Add per-VPS CPU, memory, root filesystem, network and per-disk I/O charts. See [VPS monitoring](docs/vps-monitoring.md).

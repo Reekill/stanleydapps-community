@@ -10,6 +10,12 @@ Use Node 24.15+, Rust stable, Python 3.11+, and npm ci --ignore-scripts. Run pyt
 - Android: use JDK 17, SDK 37, NDK 27.1.12297006, aarch64-linux-android and x86_64-linux-android. Run pwsh -NoProfile -File scripts/build-android.ps1 for an unsigned universal APK or add -AppBundle for the Google Play build. Verify both ABIs and 16 KiB page support. Sign outside the checkout. Verify zipalign, certificate fingerprint, versionCode and upgrade before distribution. Store variants use store updates.
 - macOS: bash scripts/build-macos.sh on a Mac with Xcode tools. The default builds are local ad-hoc universal packages. Production requires a separately controlled Developer ID and notarization workflow.
 
+## Authenticode for Windows
+
+For local signed builds run scripts/build-windows.ps1 with -SigningThumbprint and the thumbprint of a code signing certificate with its private key in CurrentUser/My. Use PowerShell 7 with Windows SDK signtool.exe and WiX 3 dark.exe. For a disposable self-signed QA certificate only, add -AllowTestCertificate. This switch never installs a trust anchor. Keep test packages off the public feed. A public release still requires a trusted signing identity and an appropriate timestamp policy.
+
+Tauri sets a bundle marker in the EXE while building the MSI. Use the signing hook during bundling. Signing only the input EXE before bundling can produce a valid MSI containing an invalid EXE. The script extracts the payload, checks both signers and reports the installed EXE hash. Sign the update feed only after all package bytes are final.
+
 ## Direct updates
 
 Official preview downloads use a dedicated public update key. Self-built apps default to offline updates. For direct builds set SDA_CHANNEL to direct, SDA_COMMUNITY_UPDATE_URL to the HTTPS feed ending in /community/stable/latest.json and SDA_COMMUNITY_UPDATE_KEY to the single-line base64 public Tauri signing key. The official feed is https://stanleydapps.com/updates/v1/community/stable/latest.json. Only the public key goes in a build.

@@ -960,7 +960,7 @@ function Workspace() {
             </button>
           </section>
           {!embedded&&<section className="panel">
-            <h2>Community 0.5.9</h2>
+            <h2>Community 0.6.0</h2>
             <p>
               {" "}
               {t(

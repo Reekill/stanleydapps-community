@@ -40,7 +40,7 @@ jobs:
       - run: curl -fsS http://127.0.0.1:8787/healthz
       - if: always()
         run: docker compose down -v
-  # Manual validation only. No release, upload, production secrets or deployments.
+  # Manual validation only. No release, production secrets or deployments.
   packages:
     if: github.event_name == 'workflow_dispatch'
     strategy:
@@ -84,3 +84,16 @@ jobs:
           ./scripts/build-android.ps1
       - if: matrix.target == 'macos'
         run: bash scripts/build-macos.sh
+
+      - if: matrix.target == 'macos'
+        run: python3 scripts/test-macos-update.py
+      - if: matrix.target == 'macos' && inputs.platform == 'macos'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Community-macOS-internal
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            src-tauri/target/universal-apple-darwin/release/bundle/macos-universal.app.tar.gz

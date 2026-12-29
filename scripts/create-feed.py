@@ -33,7 +33,10 @@ def create(root, version):
         if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= 256*1024*1024:
             raise ValueError(name)
         with path.open("rb") as handle:
-            digest = hashlib.file_digest(handle, "sha256").hexdigest()
+            sha = hashlib.sha256()
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                sha.update(chunk)
+            digest = sha.hexdigest()
         assets[name] = dict(size=path.stat().st_size, sha256=digest, signature=sign(path))
     if not assets:
         raise ValueError("No release packages")

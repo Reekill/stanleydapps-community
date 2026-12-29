@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export CARGO_TARGET_DIR="$PWD/src-tauri/target"
 if [[ "$(uname -s)" != Darwin ]]; then
   echo "This local packaging step requires macOS with Xcode Command Line Tools." >&2
   exit 1
@@ -38,6 +39,6 @@ shasum -a 256 "$base"/dmg/*.dmg
 if [[ ${SDA_CHANNEL:-internal} == direct ]]; then
   xcrun stapler validate "$app"
   spctl --assess --type execute --verbose "$app"
-  tar -C "$base/macos" -czf "$base/macos-universal.app.tar.gz" "$(basename "$app")"
-  shasum -a 256 "$base/macos-universal.app.tar.gz"
 fi
+COPYFILE_DISABLE=1 tar -C "$base/macos" -czf "$base/macos-universal.app.tar.gz" "$(basename "$app")"
+shasum -a 256 "$base/macos-universal.app.tar.gz"

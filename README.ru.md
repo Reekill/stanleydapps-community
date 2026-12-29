@@ -4,6 +4,12 @@
 
 [English](README.md) · [Сборка приложений](docs/RELEASING.md) · [Безопасность](SECURITY.md)
 
+## Скачать 0.5.7
+
+[**Android 8+ · APK**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/StanleyDApps-Community-0.5.7-Android.apk) · [**Windows x64 · MSI**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/StanleyDApps-Community-0.5.7-x64.msi) · [SHA-256](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/SHA256SUMS.txt)
+
+Предварительная версия. APK подписан. Установщику Windows нужен Microsoft Edge WebView2 Runtime. У MSI нет подписи Authenticode, поэтому Windows может предупредить о неизвестном издателе. Перед установкой сверьте контрольную сумму. Обновление вручную. [Подробнее о выпуске](https://github.com/Reekill/stanleydapps-community/releases/tag/v0.5.7)
+
 ## Мониторинг
 
 [Подключите сбор метрик Linux](docs/vps-monitoring.md), чтобы увидеть графики процессора, памяти, дисков и сети для каждого VPS. На экране сервиса можно сравнить время отклика за последние 15, 30 или 60 проверок.

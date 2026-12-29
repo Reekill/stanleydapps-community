@@ -2,6 +2,12 @@
 
 Self-hosted service checks, VPS health and maintenance reports for one operator. See what failed, record what you did and check what changed. No cloud account, hosted AI or shell access required.
 
+## Download 0.5.7
+
+[**Android 8+ · APK**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/StanleyDApps-Community-0.5.7-Android.apk) · [**Windows x64 · MSI**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/StanleyDApps-Community-0.5.7-x64.msi) · [SHA-256](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/SHA256SUMS.txt)
+
+Preview. The Android APK is signed. The Windows installer requires Microsoft Edge WebView2 Runtime and is not Authenticode-signed. Windows may warn about an unknown publisher. Verify the checksum before installing. Updates are manual. [Release notes](https://github.com/Reekill/stanleydapps-community/releases/tag/v0.5.7)
+
 ![Community service history with a sample checkout incident](docs/screens/overview.png)
 
 [Русский](README.ru.md) · [Builds](docs/RELEASING.md) · [Contributing](CONTRIBUTING.md)

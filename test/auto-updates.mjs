@@ -17,6 +17,7 @@ try{
   window.__TAURI_INTERNALS__.invoke=async(op,args)=>{
    if(op!=="updates")return original(op,args);
    window.requests.push(args.expected);
+   if(args.expected && /Android/i.test(navigator.userAgent) && window.requests.length===2)return "permission";
    return args.expected?"installer":"2.0.0";
   };
  },locale);
@@ -35,9 +36,13 @@ try{
  await p.evaluate(()=>localStorage.removeItem("updateDeferred"));
  await p.reload();await p.waitForTimeout(850);await resume();
  await banner.getByRole("button",{name:/Install 2|Установить 2/}).click();
+ if(width===390){
+   await banner.getByRole("button",{name:/Check for updates|Проверить обновления/}).click();
+   await banner.getByRole("button",{name:/Install 2|Установить 2/}).click();
+ }
  await banner.getByText(/Confirm installation|Подтвердите установку/).waitFor();
- assert.deepEqual(await p.evaluate(()=>window.requests),[null,"2.0.0"]);
- console.log(width,locale,"auto-check, defer, one consent, system handoff OK");
+ assert.deepEqual(await p.evaluate(()=>window.requests),width===390?[null,"2.0.0",null,"2.0.0"]:[null,"2.0.0"]);
+ console.log(width,locale,"auto-check, defer, explicit confirmation and system handoff OK");
  await p.close();
  }
 }finally{await browser.close();srv.httpServer.close()}

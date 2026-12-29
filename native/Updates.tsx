@@ -44,7 +44,7 @@ async function run(ru:boolean,automatic=false,expected:string|null=null){
     if(epoch!==generation)return;
     if(/^\d+\.\d+\.\d+$/.test(v)){
       if(automatic&&deferred(v))return;
-      change({offer:v,popup:automatic});
+      change({offer:v,popup:automatic||popup});
       if(automatic&&localStorage.alerts==="yes"){
         try{if(await isPermissionGranted()&&epoch===generation)sendNotification({title:"StanleyDApps Community",body:(ru?"Доступна версия ":"Update available · ")+v})}catch{/* The in-app prompt stays visible. */}
       }

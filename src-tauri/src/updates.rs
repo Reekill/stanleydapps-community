@@ -274,7 +274,13 @@ mod tests {
         let p = std::path::Path::new(&path);
         let key = std::fs::read_to_string(p.join("key.pub")).unwrap();
         let file = std::fs::read(p.join("latest.json")).unwrap();
-        for platform in ["android.apk", "windows-x64.msi"] {
+        // Validate both a stand-alone Mac feed and the combined stable feed.
+        let env: Envelope = serde_json::from_slice(&file).unwrap();
+        let feed: Feed = serde_json::from_slice(&STANDARD.decode(env.payload).unwrap()).unwrap();
+        let platforms = ["android.apk", "windows-x64.msi", "macos-universal.app.tar.gz"];
+        assert!(!feed.platforms.is_empty());
+        assert!(feed.platforms.keys().all(|name| platforms.contains(&name.as_str())));
+        for platform in feed.platforms.keys().map(String::as_str) {
             let (v, a) = parse(&key, &file, platform, "0.0.1").unwrap().unwrap();
             assert!(parse(&key, &file, platform, &v).unwrap().is_none());
             assert!(parse(&key, &file, platform, "99.0.0").unwrap().is_none());
@@ -295,7 +301,7 @@ mod tests {
         assert!(parse(
             &key,
             &serde_json::to_vec(&envelope).unwrap(),
-            "android.apk",
+            feed.platforms.keys().next().unwrap(),
             "0.0.1"
         )
         .is_err());

@@ -1,7 +1,7 @@
 {
   "productName": "StanleyDApps Community",
   "identifier": "com.stanleydapps.community",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "build": {
     "frontendDist": "../dist",
     "beforeBuildCommand": "npm run native:build"

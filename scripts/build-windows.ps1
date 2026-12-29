@@ -17,7 +17,22 @@ try {
   if ($LASTEXITCODE) {throw 'Frontend failed'}
   cargo test --release --locked --manifest-path src-tauri/Cargo.toml --lib
   if ($LASTEXITCODE) {throw 'Rust tests failed'}
-  if ($Channel -eq "direct") { npm run tauri -- build --ci --bundles msi --config src-tauri/direct.conf.json } else { npm run tauri -- build --ci --bundles msi }
+  $argsTauri=@()
+  if ($Channel -eq 'direct') { $argsTauri=@('--config','src-tauri/direct.conf.json') }
+  npm run tauri -- build --ci --no-bundle @argsTauri
+  if ($LASTEXITCODE) {throw 'Build failed'}
+  $target=if($env:CARGO_TARGET_DIR){$env:CARGO_TARGET_DIR}else{"$root/src-tauri/target"}
+  $version=(Get-Content "$root/src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json).version
+  $exe=Join-Path $target 'release/stanleydapps-community.exe'
+  if (!(Get-Command mt.exe -ErrorAction SilentlyContinue)) {
+    $sdkRoot=[Environment]::GetFolderPath('ProgramFilesX86')
+    $tool=Get-ChildItem "$sdkRoot/Windows Kits/10/bin/*/x64/mt.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+    if (!$tool) {throw 'Windows SDK manifest tool required'}
+    $env:Path="$($tool.DirectoryName);$env:Path"
+  }
+  python scripts/windows-manifest.py $exe $version
+  if ($LASTEXITCODE) {throw 'Manifest validation failed'}
+  npm run tauri -- bundle --ci --bundles msi @argsTauri
   if ($LASTEXITCODE) {throw 'Packaging failed'}
   Write-Host 'Local MSI only. Check Authenticode, installer identity and upgrade path before signing any update.'
 } finally {Pop-Location}

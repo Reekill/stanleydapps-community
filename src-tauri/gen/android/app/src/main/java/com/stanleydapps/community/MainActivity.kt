@@ -28,6 +28,16 @@ class MainActivity : TauriActivity() {
     window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
+    // Drop the cached installer once a newer build has successfully started.
+    val cached = java.io.File(cacheDir, "verified-update.apk")
+    if (cached.isFile) kotlin.concurrent.thread {
+      runCatching {
+        val archive = packageManager.getPackageArchiveInfo(cached.path, 0)
+        if (archive != null && archive.packageName == packageName && archive.versionName == packageManager.getPackageInfo(packageName, 0).versionName) {
+          cached.delete()
+        }
+      }
+    }
     val root = findViewById<View>(android.R.id.content)
     root.setBackgroundColor(android.graphics.Color.parseColor("#051719"))
     androidx.core.view.WindowCompat.getInsetsController(window,root).apply {

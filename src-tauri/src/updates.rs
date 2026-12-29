@@ -4,7 +4,9 @@ use minisign_verify::{PublicKey, Signature};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, time::Duration};
-use tauri::{Emitter, Manager};
+use tauri::Emitter;
+#[cfg(target_os = "android")]
+use tauri::Manager;
 const EDITION: &str = "community";
 type R<T> = Result<T, &'static str>;
 const INVALID: &str = "invalid";

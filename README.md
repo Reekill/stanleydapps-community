@@ -2,17 +2,17 @@
 
 Self-hosted service checks, VPS health and maintenance reports for one operator. See what failed, record what you did and check what changed. No cloud account, hosted AI or shell access required.
 
-## Download 0.5.8
+## Download 0.5.9
 
-[**Android 8+ · APK**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.8/StanleyDApps-Community-0.5.8-Android.apk) · [**Windows x64 · MSI**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.8/StanleyDApps-Community-0.5.8-x64.msi) · [SHA-256](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.8/SHA256SUMS.txt)
+[**Android 8+ · APK**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.9/StanleyDApps-Community-0.5.9-Android.apk) · [**Windows x64 · MSI**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.9/StanleyDApps-Community-0.5.9-x64.msi) · [SHA-256](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.9/SHA256SUMS.txt)
 
-Preview. The Android APK is signed. The Windows installer requires Microsoft Edge WebView2 Runtime and is not Authenticode-signed. Windows may warn about an unknown publisher. Verify the checksum before installing. Install 0.5.8 once to enable updates. Direct builds check at launch and every six hours while active. Use Settings to check manually. Choose Install to download and verify the package or Later to defer for a day. Android also asks for system confirmation. [Release notes](https://github.com/Reekill/stanleydapps-community/releases/tag/v0.5.8)
+Preview. The Android APK is signed. The Windows installer requires Microsoft Edge WebView2 Runtime and is not Authenticode-signed. Windows may warn about an unknown publisher. Verify the checksum before installing. For builds older than 0.5.8, install 0.5.9 once to enable updates. Direct builds check at launch and every six hours while active. Use Settings to check manually. Choose Install to download and verify the package or Later to defer for a day. Android also asks for system confirmation. [Release notes](https://github.com/Reekill/stanleydapps-community/releases/tag/v0.5.9)
 
 ![Community service history with a sample checkout incident](docs/screens/overview.png)
 
 [Русский](README.ru.md) · [Builds](docs/RELEASING.md) · [Contributing](CONTRIBUTING.md)
 
-**0.5.8 preview.** This standalone edition uses its own database and credentials. Start on a trusted machine with sample data. Treat the vault as experimental until independent review.
+**0.5.9 preview.** This standalone edition uses its own database and credentials. Start on a trusted machine with sample data. Treat the vault as experimental until independent review.
 
 ## Native clients
 

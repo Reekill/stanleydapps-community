@@ -6,7 +6,7 @@ The default build is offline for app updates. The community server, hosted stora
 
 Use Node 24.15+, Rust stable, Python 3.11+, and npm ci --ignore-scripts. Run python scripts/preflight.py, npm run native:check, npm run native:build, npm test and python -m unittest discover -s test -p "test_*.py". Run node test/actions.mjs and node test/check-updates.mjs after installing Playwright Chromium on Linux or Edge on Windows.
 
-- Windows x64 with MinGW and WebView2: pwsh -NoProfile -File scripts/build-windows.ps1. Keep the WiX UpgradeCode fixed. Check install, repair, upgrade from the last MSI, downgrade rejection and uninstall on a clean standard-user profile.
+- Windows x64 with MinGW, Windows SDK (mt.exe) and WebView2: pwsh -NoProfile -File scripts/build-windows.ps1. Keep the WiX UpgradeCode fixed. Check install, repair, upgrade from the last MSI, downgrade rejection and uninstall on a clean standard-user profile.
 - Android: use JDK 17, SDK 37, NDK 27.1.12297006, aarch64-linux-android and x86_64-linux-android. Run pwsh -NoProfile -File scripts/build-android.ps1 for an unsigned universal APK or add -AppBundle for the Google Play build. Verify both ABIs and 16 KiB page support. Sign outside the checkout. Verify zipalign, certificate fingerprint, versionCode and upgrade before distribution. Store variants use store updates.
 - macOS: bash scripts/build-macos.sh on a Mac with Xcode tools. The default builds are local ad-hoc universal packages. Production requires a separately controlled Developer ID and notarization workflow.
 
@@ -15,7 +15,7 @@ Use Node 24.15+, Rust stable, Python 3.11+, and npm ci --ignore-scripts. Run pyt
 Official preview downloads use a dedicated public update key. Self-built apps default to offline updates. For direct builds set SDA_CHANNEL to direct, SDA_COMMUNITY_UPDATE_URL to the HTTPS feed ending in /community/stable/latest.json and SDA_COMMUNITY_UPDATE_KEY to the single-line base64 public Tauri signing key. The official feed is https://stanleydapps.com/updates/v1/community/stable/latest.json. Only the public key goes in a build.
 
 - Android uses scripts/build-android.ps1. Sign the release APK with the same long-lived Android key. Verify the application ID, both ABIs, versionCode, signing certificate and 16 KiB alignment. The release manifest overlay adds the package installer permission only for direct builds. Keep SDA_CHANNEL unset for store builds.
-- On Windows pass -Channel direct to scripts/build-windows.ps1. Verify the WiX UpgradeCode and MSI type marker after extraction. A detached Tauri signature authenticates updates inside the app. Windows may still warn about an unknown publisher on the initial preview installation. Use timestamped Authenticode signatures for production.
+- On Windows pass -Channel direct to scripts/build-windows.ps1. The Windows build script repairs a missing assembly identity in the unsigned EXE before bundling. Verify the embedded manifest with mt.exe, the WiX UpgradeCode and the MSI type marker after extraction. A detached Tauri signature authenticates updates inside the app. Windows may still warn about an unknown publisher on the initial preview installation. Use timestamped Authenticode signatures for production.
 - On a Mac use scripts/build-macos.sh with a Developer ID Application identity and notarization credentials in the signing runner. The script verifies the notarization ticket and produces a universal .app.tar.gz. Test on Intel and Apple Silicon before adding that target.
 
 ## Release procedure

@@ -62,7 +62,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml --lib --features tauri/
 - Android uses JDK 17, SDK 37, NDK 27.1.12297006, ANDROID_HOME, JAVA_HOME and NDK_HOME. Install the Rust targets with `rustup target add aarch64-linux-android x86_64-linux-android`. Run `npm run tauri -- android build --debug --apk --target x86_64 aarch64`. The APK under src-tauri/gen/android/app/build/outputs/apk/universal/debug is a private debug build for API 26+. Use synthetic data. Store distribution requires independent release signing. The build script requests 16 KiB ELF alignment for NDK 27. See [Android page size guidance](https://developer.android.com/guide/practices/page-sizes).
 - Windows x64 requires WebView2. Use `npm run tauri -- build --ci --bundles msi`. Quit the previous client completely before rebuilding. In a GNU build, keep WebView2Loader.dll beside the executable. The per-user MSI includes it and expects an existing WebView2 Runtime. The packaged configuration was tested with the GNU toolchain. MSI upgrades target previous MSI installs. Avoid installing over an older NSIS directory. This preview has no Authenticode signature.
 - macOS requires a Mac with Xcode tools. Run `bash scripts/build-macos.sh` to test, build and inspect the universal app and DMG. The script uses ad hoc signing for local testing. It does not notarize or upload. Verify on Apple Silicon and Intel before distribution.
-- Direct desktop updates are disabled by default. See [release instructions](RELEASING.md).
+- Official direct downloads check for signed updates. Local builds default to offline updates. See [release instructions](RELEASING.md).
 
 ## Verification before sharing
 

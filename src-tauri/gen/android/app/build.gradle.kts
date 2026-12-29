@@ -25,6 +25,9 @@ android {
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
     }
+    if (System.getenv("SDA_CHANNEL") == "direct") {
+        sourceSets.getByName("release").manifest.srcFile("src/direct/AndroidManifest.xml")
+    }
     buildTypes {
         getByName("debug") {
             manifestPlaceholders["usesCleartextTraffic"] = "true"

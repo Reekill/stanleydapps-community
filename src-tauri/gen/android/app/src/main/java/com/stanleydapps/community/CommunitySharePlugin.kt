@@ -12,8 +12,55 @@ import app.tauri.plugin.Plugin
 @InvokeArg
 class CommunityShareArgs { lateinit var text: String }
 
+@InvokeArg
+class UpdateArgs { lateinit var version: String }
+
 @TauriPlugin
 class CommunitySharePlugin(private val host: Activity) : Plugin(host) {
+    @Command
+    fun allowUpdate(invoke: Invoke) {
+        try {
+            val ready = host.packageManager.canRequestPackageInstalls()
+            if (!ready) {
+                host.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    android.net.Uri.parse("package:" + host.packageName)))
+            }
+            invoke.resolve(JSObject().apply { put("ready", ready) })
+        } catch (_: Exception) { invoke.reject("permission") }
+    }
+
+    @Suppress("DEPRECATION")
+    @Command
+    fun installUpdate(invoke: Invoke) {
+        val expected = invoke.parseArgs(UpdateArgs::class.java).version
+        kotlin.concurrent.thread {
+            try {
+                val pm = host.packageManager
+                val file = java.io.File(host.cacheDir, "verified-update.apk")
+                require(file.isFile && pm.canRequestPackageInstalls())
+                val modern = android.os.Build.VERSION.SDK_INT >= 28
+                val flags = if (modern) android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES
+                    else android.content.pm.PackageManager.GET_SIGNATURES
+                val current = pm.getPackageInfo(host.packageName, flags)
+                val next = requireNotNull(pm.getPackageArchiveInfo(file.path, flags))
+                require(next.packageName == host.packageName && next.versionName == expected)
+                fun certs(info: android.content.pm.PackageInfo) =
+                    requireNotNull(if (android.os.Build.VERSION.SDK_INT >= 28)
+                        info.signingInfo?.apkContentsSigners else info.signatures).toSet()
+                val trusted = certs(current)
+                require(trusted.isNotEmpty() && trusted == certs(next))
+                require(if (android.os.Build.VERSION.SDK_INT >= 28)
+                    next.longVersionCode > current.longVersionCode else next.versionCode > current.versionCode)
+                val uri = androidx.core.content.FileProvider.getUriForFile(host, host.packageName + ".fileprovider", file)
+                val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                host.startActivity(intent)
+                invoke.resolve(JSObject().apply { put("ready", true) })
+            } catch (_: Exception) { invoke.reject("install") }
+        }
+    }
+
+
     @Command
     fun backup(invoke:Invoke){
         if(android.os.Build.VERSION.SDK_INT<29){invoke.resolve(JSObject());return}

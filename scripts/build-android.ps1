@@ -2,6 +2,10 @@
 # Build an unsigned APK, replacing local compiler paths before linking.
 param([switch]$AppBundle, [ValidateSet("aarch64","x86_64")][string[]]$Targets=@("aarch64","x86_64"))
 $ErrorActionPreference="Stop"
+if ($env:SDA_CHANNEL -eq "direct") {
+  if ($AppBundle) { throw "Use store distribution for bundles" }
+  if (!$env:SDA_COMMUNITY_UPDATE_KEY -or !$env:SDA_COMMUNITY_UPDATE_URL) {throw "Missing update config"}
+}
 $project=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
 $paths=@($env:USERPROFILE,$env:LOCALAPPDATA,$env:CARGO_HOME,$env:RUSTUP_HOME,$env:ANDROID_HOME,$env:NDK_HOME,$env:CARGO_TARGET_DIR,$project)
 $paths+=Join-Path $env:USERPROFILE ".cargo"

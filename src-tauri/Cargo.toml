@@ -1,6 +1,6 @@
 [package]
 name = "stanleydapps-community"
-version = "0.5.7"
+version = "0.5.8"
 edition = "2021"
 license = "Apache-2.0"
 
@@ -12,6 +12,8 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+minisign-verify="0.3.2"
+semver="1"
 dirs = '6'
 rustls = { version = '0.23', default-features=false, features= ['aws_lc_rs','std','tls12'] }
 tauri = { version = "2", features = ["tray-icon", "image-png"] }

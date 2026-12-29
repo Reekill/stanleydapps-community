@@ -1,6 +1,6 @@
 import {VpsCharts} from "./VpsCharts";
 import { Latency } from "./Latency";
-import {Updates} from "./Updates";
+import {Updates,UpdateNotice} from "./Updates";
 import {persist} from "./preferences";
 import { useDeviceBack } from "./deviceBack";
 import { t, useLanguage, Languages, ru, embedded } from "./i18n";
@@ -959,7 +959,7 @@ function Workspace() {
             </button>
           </section>
           {!embedded&&<section className="panel">
-            <h2>Community 0.5.7</h2>
+            <h2>Community 0.5.8</h2>
             <p>
               {" "}
               {t(
@@ -1649,6 +1649,7 @@ function Workspace() {
   );
 }
 function App() {
+  useLanguage();
   const [ended, setEnded] = useState(false);
   const [problem, setProblem] = useState("");
   useEffect(() => {
@@ -1658,7 +1659,7 @@ function App() {
     window.addEventListener("community-session-ended", expire);
     return () => window.removeEventListener("community-session-ended", expire);
   }, []);
-  if (!ended) return <Workspace />;
+  if (!ended) return <><Workspace /><UpdateNotice ru={ru()} /></>;
   return (
     <main style={{ marginInline: "auto", maxWidth: 560 }}>
       <section className="panel">

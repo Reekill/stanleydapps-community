@@ -1,4 +1,6 @@
 """Run after build-macos.sh (internal only). Never touches /Applications."""
+import ctypes
+import signal
 import json
 import os
 from pathlib import Path
@@ -125,27 +127,41 @@ def check(tmp):
     if exe.read_bytes() == expected:
         raise RuntimeError("The updater fixture is missing")
     proc = subprocess.Popen([exe], cwd=tmp, env=env)
+    # LaunchServices assigns a fresh PID. Only consider the executable in
+    # this test's unique temporary bundle, even if a real client is running.
+    lib = ctypes.CDLL("/usr/lib/libproc.dylib")
+    def matches(pid):
+        buf = ctypes.create_string_buffer(4096)
+        return (lib.proc_pidpath(pid, buf, len(buf)) > 0
+                and Path(os.fsdecode(buf.value)).resolve() == exe)
+
+    def running():
+        pids = subprocess.check_output(["ps", "-ax", "-o", "pid="]).split()
+        return [int(pid) for pid in pids if int(pid) != proc.pid and matches(int(pid))]
+
     try:
-        for _ in range(90):
-            time.sleep(1)
-            if proc.poll() is not None:
-                raise RuntimeError(f"Updater exited: {proc.returncode}")
-            if exe.exists() and exe.read_bytes() == expected:
-                break
-        else:
-            raise RuntimeError("Bundle was not replaced")
-        time.sleep(6)
+        status = proc.wait(timeout=90)
+        if status:
+            raise RuntimeError(f"Updater exited: {status}")
         RUN(["codesign", "--verify", "--deep", "--strict", app], check=True)
         RUN(["lipo", exe, "-verify_arch", "arm64", "x86_64"], check=True)
         RUN(["cmp", source / "Contents/MacOS" / BIN, exe], check=True)
-        cmd = subprocess.check_output(["ps", "-p", str(proc.pid), "-o", "comm="], text=True)
-        if BIN not in cmd or proc.poll() is not None:
-            raise RuntimeError("Restart failed")
-        print("Verified signed macOS update, universal binary, code signature and running process", VERSION)
+        for _ in range(30):
+            pids = running()
+            if len(pids) == 1:
+                time.sleep(6)
+                if matches(pids[0]):
+                    print("Verified signed macOS update, universal binary, code signature and new PID", VERSION)
+                    return
+            time.sleep(1)
+        raise RuntimeError("No stable new application process in the temporary bundle")
     finally:
         if proc.poll() is None:
             proc.terminate()
             proc.wait(timeout=10)
+        for pid in running():
+            if matches(pid):
+                os.kill(pid, signal.SIGTERM)
 
 
 if __name__ == "__main__":

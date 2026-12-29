@@ -36,6 +36,12 @@
     <Feature Id="Community" Title="{{product_name}}" Level="1">
       <ComponentRef Id="App"/>
     </Feature>
+    <!-- Tauri asks for a restart only after the user confirmed an update.
+         Launch the installed file as the current user, without forwarding arguments. -->
+    <CustomAction Id="StartAfterUpdate" FileKey="AppExe" ExeCommand="" Execute="immediate" Impersonate="yes" Return="asyncNoWait"/>
+    <InstallExecuteSequence>
+      <Custom Action="StartAfterUpdate" After="InstallFinalize">AUTOLAUNCHAPP = "True" AND NOT Installed AND NOT REMOVE AND WIX_UPGRADE_DETECTED</Custom>
+    </InstallExecuteSequence>
     <UIRef Id="WixUI_InstallDir"/>
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
     <UI>

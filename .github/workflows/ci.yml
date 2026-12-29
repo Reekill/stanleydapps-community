@@ -4,10 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        description: Platform to verify
+        options: [all, android, windows, macos]
+        default: all
 permissions:
   contents: read
 concurrency:
-  group: verify-${{ github.ref }}
+  group: verify-${{ github.event_name }}-${{ inputs.platform }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   tests:
@@ -64,10 +70,16 @@ jobs:
       - if: matrix.target == 'android'
         shell: pwsh
         run: |
-          $env:JAVA_HOME=$env:JAVA_HOME_17_X64
+          $env:JAVA_HOME=$env:JAVA_HOME_21_X64
           $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
           $env:NDK_HOME="$env:ANDROID_HOME\ndk\27.1.12297006"
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
+          $sdkManagerPath=Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager.bat'
+          if (!(Test-Path -LiteralPath $sdkManagerPath)) {
+            $sdkManagerPath=Get-ChildItem "$env:ANDROID_HOME/cmdline-tools/*/bin/sdkmanager.bat" | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (!$sdkManagerPath) {throw "Android command line tools missing"}
+          & $sdkManagerPath "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
+          if ($LASTEXITCODE) {throw "Android SDK setup failed"}
           rustup target add aarch64-linux-android x86_64-linux-android
           ./scripts/build-android.ps1
       - if: matrix.target == 'macos'

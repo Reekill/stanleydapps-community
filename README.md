@@ -68,7 +68,7 @@ Use `--unit nginx.service` instead of `--url` to measure the systemd active stat
 - **Secrets** is a browser-encrypted vault with a separate passphrase, rotation and inactivity lock. [Example](docs/screens/secrets.png)
 - **Files** uses local storage by default or an optional private S3-compatible bucket. Upload, download, save a report, explicitly share or delete. Limit 5 MiB per file.
 - **Reports** provide an editable draft, plain text download and browser print/PDF. Review all content before sharing.
-- [**Claude Code and Codex**](plugins/stanleydapps-community/README.md) can summarize the last 60 service checks, failed probes and response times with a revocable key. Install the optional plugin on your computer.
+- [**Claude Code and Codex**](plugins/stanleydapps-community/README.md) can manage projects, linked files, VPS services and sequences with revocable, time-limited permissions. The original service key stays read-only.
 - **Connections** offers a single-service read-only MCP bridge and manual text or file sharing. On Android select Stanley Assist if installed. Desktop users can copy a summary. No built-in chat or automatic sending. [Mobile view](docs/screens/mobile.png)
 
 See [operations, backup and integrations](docs/OPERATIONS.md), [security boundaries](SECURITY.md), [test coverage](docs/TESTING.md) and [contributing](CONTRIBUTING.md). A managed team edition is under consideration. Community works independently.

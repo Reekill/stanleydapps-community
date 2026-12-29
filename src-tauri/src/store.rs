@@ -1,4 +1,6 @@
 use super::*;
+#[path = "agents.rs"]
+pub mod agents;
 #[path = "backup.rs"]
 mod backup;
 #[cfg(any(desktop, test))]
@@ -43,6 +45,7 @@ pub fn open(path: &std::path::Path) -> Result<Db> {
         db.execute("ALTER TABLE seq ADD COLUMN expiresAt INTEGER", [])
             .map_err(err)?;
     }
+    db.execute_batch(include_str!("../../src/grants.sql")).map_err(err)?;
     purge_expired(&db)?;
     db.execute("DELETE FROM events WHERE at<?", [now() - 2592000000])
         .map_err(err)?;
@@ -282,6 +285,7 @@ fn action(db: &Db, op: &str, b: &Value) -> Result<Value> {
         return report(db, s, d.parse().map_err(err)?);
     }
     match op {
+        "agent-grants" | "agent-grant" | "agent-revoke" | "agent-link" => return agents::owner(db,op,b),
         "projects" => return projects(db),
         "new-project" | "rename-project" => {
             let name = clean(b, "name", 48)?;

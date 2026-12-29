@@ -1,7 +1,6 @@
 use super::*;
 use std::io::{BufRead, Write};
-// Launch the installed binary with --mcp. Only synthetic IDs and a scoped token
-// cross the stdio boundary. Opening a second window is unnecessary.
+// The plugin wrapper uses community/agent. Legacy service keys stay read-only.
 pub fn serve(db: &rusqlite::Connection) -> Result<()> {
     let k = std::env::var("DESK_AGENT_KEY").map_err(|_| "DESK_AGENT_KEY not set")?;
     let mut out = std::io::stdout().lock();
@@ -18,6 +17,10 @@ pub fn serve(db: &rusqlite::Connection) -> Result<()> {
                 r["result"] = json!({"protocolVersion":protocol,"serverInfo":{"name":"community-device","version":env!("CARGO_PKG_VERSION")},"capabilities":{"tools":{}}})
             }
             "ping" => r["result"] = json!({}),
+            "community/agent" => {
+                let data = store::agents::call(db, &k, &call["params"]);
+                r["result"] = json!({"isError":data.is_err(),"content":[{"type":"text","text":data.map(|v|v.to_string()).unwrap_or_else(|_|"Access denied or stale request".to_string())}]});
+            }
             "tools/list" => {
                 r["result"] = json!({"tools":[{"name":"service_checks","description":"Latest 60 checks for the selected service. Timestamps are Unix milliseconds.","inputSchema":{"type":"object","properties":{},"additionalProperties":false},"annotations":{"readOnlyHint":true}}]})
             }

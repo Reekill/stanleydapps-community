@@ -1,3 +1,4 @@
+import { agentApi } from "./agents.js";
 import { fileStore } from "./files.js";
 import http from "node:http";
 import { readFileSync } from "node:fs";
@@ -30,7 +31,12 @@ async function json(req) {
   for await (const part of req) {
     size += part.length;
     requireThat(
-      size <= (req.url === "/api/vault" ? 181000 : 4096),
+      size <=
+        (req.url === "/api/vault"
+          ? 181000
+          : req.url === "/api/agent/call"
+            ? 8 * 1024 * 1024
+            : 4096),
       "Request too large",
       413,
     );
@@ -49,6 +55,7 @@ async function json(req) {
 export function createDesk(dir) {
   const store = openStore(dir);
   const filesApi = fileStore(store.db, dir);
+  const agents = agentApi(store, filesApi);
   const expirationTimer = setInterval(store.purgeExpired, 60000).unref();
   const timer = setInterval(store.prune, 3600000).unref();
   const server = http.createServer(
@@ -81,6 +88,10 @@ export function createDesk(dir) {
           401,
         );
         const digest = hash(auth.slice(7));
+        if (path === "/api/agent/call" && method === "POST")
+          return send(await agents.call(digest, await json(req)));
+        if (path === "/api/probe-actions" && method === "POST")
+          return send(agents.probe(digest, await json(req)));
         if (path === "/api/observe" && method === "POST")
           return send(store.observe(digest, await json(req)));
         if (path === "/api/agent" && method === "GET")
@@ -89,6 +100,14 @@ export function createDesk(dir) {
           Buffer.from(digest),
           Buffer.from(store.owner),
         );
+        if (path.startsWith("/api/agent-")) {
+          requireThat(owner, "Owner access required", 403);
+          if (path === "/api/agent-grants" && method === "GET")
+            return send(agents.settings());
+          if (method === "POST")
+            return send(agents.manage(path.slice(5), await json(req)));
+          requireThat(false, "Unknown operation", 404);
+        }
         if (
           ["/api/devices", "/api/pair-device", "/api/forget-device"].includes(
             path,

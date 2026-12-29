@@ -211,9 +211,11 @@ pub fn run() {
             .join("com.stanleydapps.community")
             .join("community.sqlite");
         if let Ok(db) =
-            rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+            rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE)
         {
-            let _ = bridge::serve(&db);
+            if db.execute_batch("PRAGMA foreign_keys=ON;PRAGMA secure_delete=ON;PRAGMA busy_timeout=3000;").is_ok() {
+                let _ = bridge::serve(&db);
+            }
         }
         return;
     }

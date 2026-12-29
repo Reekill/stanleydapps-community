@@ -77,7 +77,7 @@ pub(super) fn restore(db: &Db, b: &Value, apply: bool) -> Result<Value> {
     if apply && (b["confirmation"] != "RESTORE" || b["before"] != before) {
         return Err("Workspace changed".into());
     }
-    db.execute_batch("DELETE FROM placement;DELETE FROM files;DELETE FROM agenda;DELETE FROM svc;DELETE FROM projects;DELETE FROM vault;").map_err(err)?;
+    db.execute_batch("DELETE FROM agent_grants;DELETE FROM placement;DELETE FROM files;DELETE FROM agenda;DELETE FROM svc;DELETE FROM projects;DELETE FROM vault;").map_err(err)?;
     for p in rows(pack, "projects")? {
         db.execute(
             "INSERT INTO projects(id,name) VALUES(?,?)",

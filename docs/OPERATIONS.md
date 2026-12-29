@@ -48,6 +48,24 @@ Use the same two files when restarting. Grant only GetObject, PutObject and Dele
 
 For Claude Code and Codex, see [plugin setup](../plugins/stanleydapps-community/README.md). Choose either the plugin or the manual stdio bridge below to avoid duplicate tools.
 
+### Management keys
+
+In the owner dashboard open Connections and Manage agent access. Use one key per client and select a project. All projects includes future projects and unassigned services. Read, editing, deletion, sequence transitions and service control are separate. Grant read access for discovery. Reissue to change rights. The last 500 tool requests with recognized grants are retained locally without arguments. The panel shows the latest 50. Treat names, sequence text and linked files as potentially sensitive. Revocation blocks future calls and cancels queued jobs. Do not rely on it to stop an accepted operation.
+
+The probe is observational by default. For a service you operate, specify one explicit systemd .service unit locally and repeat --allow-action for each permitted verb (start, stop, restart, reload). For example, with DESK_PROBE_KEY set privately, use:
+
+~~~sh
+python3 connector/probe.py --unit example.service --allow-action restart
+~~~
+
+Use a dedicated unprivileged account with permission only for that unit and verb. Never run the probe as root. Each service id must have its own probe key. Labels in Community do not select a machine or unit. After creating a service, issue its connector key in the owner UI. No key is returned to the plugin. Rotate the probe key before changing targets.
+
+With vps.control the agent may request one operation at a time. A probe picks it up after observation. It expires after at most three minutes in the queue. A claim is never replayed. If no receipt arrives within two minutes of the claim, status is unknown. Verify locally before requesting another operation. Job history is pruned after 30 days on subsequent job activity. A successful receipt is a systemctl exit code, not a health check.
+
+A sequence is a checklist. A literal systemd:restart step (also start, stop, reload) can be executed using execute_vps_sequence_step with sequences.run and vps.control, current step, since, operation and confirmation. Check get_vps_execution for success before advancing through the plugin. Cancellation invalidates queued steps. Owner checklist controls remain manual. No free-form shell execution. On desktop without a server all steps are manual.
+
+### Legacy monitoring
+
 From Connections create a read-only key for one service. Set DESK_AGENT_KEY in the MCP host's private environment. Configure a stdio server using command node and a single argument with the absolute path to src/mcp.js on your workstation. Node 24 is sufficient for the bridge. The default DESK_URL is http://127.0.0.1:8787. Use a local tunnel for a remote instance. The bridge supports the [MCP lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) and one tool, service_checks, without arguments.
 
 A key expires after 24 hours. Revocation prevents future requests. Previously received results may remain with the agent. Only sample status, time, latency, demo flag and state are returned. No labels, notes, files, host metrics, vault access or write operations. When using a hosted model, its provider may process the shared data. Android sharing is a separate explicit handoff, independent of MCP. The native app may require its own account and consent.

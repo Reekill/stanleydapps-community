@@ -1,6 +1,8 @@
 **
 !src/
 !src/*.js
+!src/grants.sql
+!plugins/stanleydapps-community/scripts/tools.json
 !public/
 !public/*
 !package.json

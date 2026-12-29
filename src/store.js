@@ -49,6 +49,7 @@ export function openStore(dir) {
   const all = (q, ...v) => db.prepare(q).all(...v);
   const get = (q, ...v) => db.prepare(q).get(...v);
   function atomic(fn) {
+    if (db.isTransaction) return fn();
     db.exec("BEGIN IMMEDIATE");
     try {
       let result = fn();
@@ -683,6 +684,7 @@ export function openStore(dir) {
   prune();
   return {
     db,
+    atomic,
     vault,
     sequences,
     purgeExpired,

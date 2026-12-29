@@ -604,3 +604,32 @@ li {
     gap: 1px;
   }
 }
+
+.agents {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #8191a655;
+  border-radius: 12px;
+  min-width: 0;
+}
+.agents summary {
+  cursor: pointer;
+}
+fieldset.agents label {
+  display: inline-flex;
+  align-items: center;
+  margin: 5px 14px 5px 0;
+  gap: 6px;
+}
+.agents input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.agents label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.agents select {
+  max-width: 100%;
+}

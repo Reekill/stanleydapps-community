@@ -44,7 +44,7 @@ export function fileStore(db, dir) {
       )
       .all(scope),
   });
-  async function upload(req) {
+  async function upload(req, commit) {
     const id = randomUUID();
     let name;
     try {
@@ -75,14 +75,22 @@ export function fileStore(db, dir) {
       await mkdir(folder, { recursive: true, mode: 0o700 });
       await writeFile(join(folder, id), body, { flag: "wx", mode: 0o600 });
     }
-    db.prepare("INSERT INTO files VALUES (?,?,?,?,?)").run(
-      id,
-      name,
-      size,
-      Date.now(),
-      scope,
-    );
+    const insert = () =>
+      db
+        .prepare("INSERT INTO files VALUES (?,?,?,?,?)")
+        .run(id, name, size, Date.now(), scope);
+    try {
+      if (commit) commit(id, insert);
+      else insert();
+    } catch (error) {
+      await discard(id).catch(() => {});
+      throw error;
+    }
     return { id };
+  }
+  async function discard(id) {
+    if (client) await client.send(new DeleteObjectCommand(target(id)));
+    else await rm(join(folder, id), { force: true });
   }
   async function byId(id, remove) {
     const f = db
@@ -90,8 +98,7 @@ export function fileStore(db, dir) {
       .get(id, scope);
     requireThat(f, "File not found", 404);
     if (remove) {
-      if (client) await client.send(new DeleteObjectCommand(target(id)));
-      else await rm(join(folder, id), { force: true });
+      await discard(id);
       db.prepare("DELETE FROM files WHERE id=?").run(id);
       return {};
     }
@@ -103,5 +110,5 @@ export function fileStore(db, dir) {
     }
     return Buffer.from(await r.Body.transformToByteArray());
   }
-  return { list, upload, byId };
+  return { list, upload, byId, discard };
 }

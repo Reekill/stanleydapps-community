@@ -64,7 +64,7 @@ export function summary({ state, demo, samples }) {
   };
 }
 
-function serverSnapshot(origin, key) {
+function serverSnapshot(origin, key, call) {
   const url = new URL(origin);
   requireValid(
     url.protocol === "http:" &&
@@ -81,23 +81,29 @@ function serverSnapshot(origin, key) {
       {
         hostname: url.hostname === "[::1]" ? "::1" : "127.0.0.1",
         port: url.port || 80,
-        path: "/api/agent",
+        path: call ? "/api/agent/call" : "/api/agent",
+        method: call ? "POST" : "GET",
         agent: false,
-        headers: { Authorization: "Bearer " + key },
-        signal: AbortSignal.timeout(5000),
+        headers: {
+          ...(call ? { "Content-Type": "application/json" } : {}),
+          Authorization: "Bearer " + key,
+        },
+        signal: AbortSignal.timeout(call ? 30000 : 5000),
       },
       (res) => {
         res.on("error", reject);
         if (res.statusCode !== 200) {
           res.destroy();
-          reject(new Error("No access"));
+          reject(
+            Object.assign(new Error("No access"), { status: res.statusCode }),
+          );
           return;
         }
         let length = 0;
         const chunks = [];
         res.on("data", (chunk) => {
           length += chunk.length;
-          if (length > maxBytes) {
+          if (length > (call ? 9 * 1024 * 1024 : maxBytes)) {
             res.destroy(new Error("Response too large"));
             return;
           }
@@ -107,11 +113,11 @@ function serverSnapshot(origin, key) {
       },
     );
     req.on("error", reject);
-    req.end();
+    req.end(call ? JSON.stringify(call) : undefined);
   });
 }
 
-function desktopSnapshot(app, key) {
+function desktopSnapshot(app, key, call) {
   requireValid(
     isAbsolute(app) &&
       basename(app) ===
@@ -126,14 +132,14 @@ function desktopSnapshot(app, key) {
       params: {
         protocolVersion: "2025-11-25",
         capabilities: {},
-        clientInfo: { name: "community-plugin", version: "0.1.0" },
+        clientInfo: { name: "community-plugin", version: "0.2.0" },
       },
     },
     { method: "notifications/initialized" },
     {
       id: 2,
-      method: "tools/call",
-      params: { name: "service_checks", arguments: {} },
+      method: call ? "community/agent" : "tools/call",
+      params: call ?? { name: "service_checks", arguments: {} },
     },
   ]
     .map((msg) => JSON.stringify({ jsonrpc: "2.0", ...msg }) + "\n")
@@ -155,7 +161,12 @@ function desktopSnapshot(app, key) {
     const child = execFile(
       app,
       ["--mcp"],
-      { env, windowsHide: true, timeout: 6000, maxBuffer: maxBytes },
+      {
+        env,
+        windowsHide: true,
+        timeout: 6000,
+        maxBuffer: call ? 9 * 1024 * 1024 : maxBytes,
+      },
       (error, stdout) => {
         if (error) {
           reject(error);
@@ -243,17 +254,21 @@ export async function connection(client) {
   return { DESK_AGENT_KEY: key, DESK_URL: "http://127.0.0.1:" + target };
 }
 
-export async function readSnapshot(
+export async function transport(
   {
     DESK_AGENT_KEY: key,
     DESK_URL: origin,
     SDA_COMMUNITY_APP: app,
   } = process.env,
+  call,
 ) {
   requireValid(typeof key === "string" && /^[a-f0-9]{64}$/.test(key));
   requireValid(!(origin && app));
   const raw = app
-    ? await desktopSnapshot(app, key)
-    : await serverSnapshot(origin || "http://127.0.0.1:8787", key);
-  return snapshot(JSON.parse(raw));
+    ? await desktopSnapshot(app, key, call)
+    : await serverSnapshot(origin || "http://127.0.0.1:8787", key, call);
+  return JSON.parse(raw);
+}
+export async function readSnapshot(env) {
+  return snapshot(await transport(env));
 }

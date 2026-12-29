@@ -1048,3 +1048,12 @@ dialog,
   font-size: .85em;
   overflow-wrap: anywhere;
 }
+
+.permissions { overflow-wrap:anywhere; }
+.permissions summary { cursor:pointer; color:var(--blue); padding:12px 0 }
+.permissions details { border-bottom: 1px solid var(--line); }
+.permissions fieldset { padding:8px 12px; margin:12px 0; border:1px solid var(--line); border-radius:12px; min-width:0; }
+.permissions fieldset label { display:inline-flex; gap:8px; align-items:center; margin:4px 16px 4px 0; }
+.permissions input[type=checkbox] {width:18px;height:18px;min-height:0;accent-color:var(--blue);margin:0}
+.grant-fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;}
+.grant-fields label,.permissions select { min-width:0;max-width:100% }

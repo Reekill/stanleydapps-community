@@ -118,12 +118,37 @@ def check(args):
         return 'unreachable'
 
 
+def process_action(args, token):
+    def post(body):
+        req = request.Request(args.desk.rstrip('/') + '/api/probe-actions', json.dumps(body).encode(),
+                              {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
+        with opener.open(req, timeout=8) as response:
+            return json.loads(response.read(2048))
+    job = post({'allow': args.allow_action})
+    if not job:
+        return
+    op = job.get('operation')
+    if op not in ('start', 'stop', 'restart', 'reload') or op not in args.allow_action:
+        raise ValueError()
+    # Only the local operator selects the unit. Never evaluate server text.
+    try:
+        result = subprocess.run(['systemctl', '--no-ask-password', op, '--', args.unit],
+                                timeout=60, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL)
+        status = 'succeeded' if result.returncode == 0 else 'failed'
+    except (OSError, subprocess.TimeoutExpired):
+        status = 'unknown'
+    post({'id': job['id'], 'result': status})
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--desk', default='http://127.0.0.1:8787')
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument('--url')
     target.add_argument('--unit')
+    parser.add_argument('--allow-action', choices=('start', 'stop', 'restart', 'reload'),
+                        action='append', default=[], help='Allow one operation for --unit (repeatable)')
     parser.add_argument('--once', action='store_true')
     parser.add_argument('--metrics', action='store_true')
     parser.add_argument('--interface', help='Single Linux interface for traffic rates (default route if omitted)')
@@ -139,6 +164,8 @@ def main():
             parser.error('Use a dedicated HTTP(S) health URL without credentials.')
     if args.unit and not re.fullmatch(r'[a-zA-Z0-9_@][a-zA-Z0-9_.@-]{0,180}', args.unit):
         parser.error('Specify one unit name.')
+    if args.allow_action and (not args.unit or not args.unit.endswith('.service')):
+        parser.error('Actions require one explicit .service unit.')
     token = os.environ.pop('DESK_PROBE_KEY', '')
     if not re.fullmatch(r'[a-f0-9]{64}', token):
         parser.error('Set DESK_PROBE_KEY to the connector key.')
@@ -164,6 +191,13 @@ def main():
                 if response.status != 200:
                     raise ValueError()
             print('Delivered', status, flush=True)
+            if args.allow_action:
+                try:
+                    process_action(args, token)
+                except (OSError, KeyError, ValueError, AttributeError):
+                    print('Service action unavailable. Check job status before retrying.', file=sys.stderr)
+                    if args.once:
+                        return 1
             if args.once:
                 return 0
         except (OSError, KeyError, ValueError) as exc:

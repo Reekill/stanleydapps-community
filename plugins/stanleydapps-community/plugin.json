@@ -1,7 +1,7 @@
 {
   "name": "stanleydapps-community",
-  "version": "0.1.0",
-  "description": "Read recent service checks and summarize response times for one StanleyDApps Community service.",
+  "version": "0.2.0",
+  "description": "Manage projects, linked files, monitored services and sequences with explicit Community permissions.",
   "extensions": {
     "com.openai": {
       "requires_local_executor": true

@@ -309,8 +309,88 @@ const picker = (real = false) =>
         `<option value="${s.id}" ${s.id === selected ? "selected" : ""}>${label(s)}</option>`,
     )
     .join("")}</select></label>`;
+async function permissions() {
+  const session = key;
+  const [data, projects] = await Promise.all([
+    api("agent-grants"),
+    api("projects"),
+  ]);
+  if (session !== key || page !== "Connections") return;
+  const options = (selected) =>
+    projects
+      .map(
+        (p) =>
+          `<option value="${esc(p.id)}" ${p.id === selected ? "selected" : ""}>${esc(p.name)}</option>`,
+      )
+      .join("");
+  const label = (p) =>
+    p === "*"
+      ? "All projects"
+      : (projects.find((x) => x.id === p)?.name ?? "Unavailable");
+  const labels = {
+    projects: "Projects",
+    files: "Linked files",
+    vps: "VPS services",
+    sequences: "Sequences",
+  };
+  const actions = {
+    read: "Read",
+    write: "Create & edit",
+    delete: "Delete",
+    run: "Run",
+    control: "Control unit",
+  };
+  modal(
+    "Agent access",
+    `<p>Claude Code · Codex</p>
+ <p>Use a separate key per agent. File contents and project labels may reach your AI provider. Only linked files are shared. The vault is excluded.</p>
+ ${data.grants.map((g) => `<div class="line row"><div><strong>${esc(g.name)}</strong><small>${esc(label(g.project))} · until ${time(g.expires)} UTC</small><small>${esc(g.scopes.join(", "))}</small></div>${btn("agent-revoke", "Revoke", g.id)}</div>`).join("")}
+ <details class="agents"><summary>Link files (${data.files.length})</summary>
+ <p>Linking a file shares it with applicable existing grants. Unlink to hide it.</p>
+ ${data.files.map((f) => `<div class="line row"><label>${esc(f.name)}<select><option value="">Private</option>${options(f.project)}</select></label>${btn("agent-link", "Save", f.id)}</div>`).join("")}</details>
+ <details class="agents"><summary>Recent activity</summary>${data.audit.map((a) => `<small>${time(a.at)} · ${esc(a.name)} · ${esc(a.tool)} · ${a.allowed ? "OK" : "Blocked"}</small>`).join("") || "<p>No calls yet.</p>"}</details>
+ <h3>New key</h3>
+ <label>Agent name<input name="name" required maxlength="48" placeholder="Codex"></label>
+ <label>Project<select name="project" required><option value="">Choose a project</option>${options()}<option value="*">All projects, including future projects</option></select></label>
+ <label>Expires in hours (1–720)<input name="hours" type="number" min="1" max="720" value="24" required></label>
+ ${Object.entries(labels)
+   .map(
+     ([group, title]) =>
+       `<fieldset class="agents"><legend>${title}</legend>${data.scopes
+         .filter((s) => s.startsWith(group + "."))
+         .map(
+           (s) =>
+             `<label><input type="checkbox" name="scope" value="${s}"> ${actions[s.split(".")[1]]}</label>`,
+         )
+         .join("")}</fieldset>`,
+   )
+   .join("")}
+ <p>Control unit allows start, stop, reload and restart where enabled by the probe. Run advances checklists. Changes require confirmation in the plugin.</p>`,
+    "Create agent key",
+    async (b) => {
+      const scopes = new FormData(dlg.querySelector("form")).getAll("scope");
+      if (!scopes.length) throw Error("Select at least one permission.");
+      const { secret } = await api("agent-grant", {
+        name: b.name,
+        project: b.project,
+        hours: Number(b.hours),
+        scopes,
+      });
+      if (session !== key || page !== "Connections") return;
+      modal(
+        "Save this key now",
+        "<p>Shown once. Use local plugin setup. Never paste into chat.</p><textarea readonly rows=3>" +
+          esc(secret) +
+          "</textarea>",
+        "Done",
+        permissions,
+      );
+    },
+  );
+}
 function connections() {
   return `<section class="panel"><h2>Stanley Assist</h2><p>Review a summary without labels, work notes or keys. On Android choose Stanley Assist in the share sheet. On desktop copy the summary into your preferred agent.</p>${services.length ? btn("share", "Preview summary") : ""}</section>
+ <section class="panel"><h2>Claude Code · Codex</h2><p>Choose which projects, files, VPS services and sequences each agent can manage.</p>${btn("agent-grants", "Manage agent access", "", "primary")}</section>
  <section class="panel"><h2>Read-only MCP access</h2><p>Install the optional StanleyDApps Community plugin for Claude Code or Codex on your computer. One key grants access to the latest 60 checks of one service for 24 hours. The agent can see times, status codes and latency. It cannot access the vault or change services.</p>
  ${services.map((s) => `<div class="line row"><div>${label(s)}<small>${s.expires > Date.now() ? "Active until " + time(s.expires) + " UTC" : "No active key"}</small></div><div class="buttons">${s.expires > Date.now() ? btn("revoke-reader", "Revoke", s.id) : btn("reader", "Create key", s.id)}</div></div>`).join("")}</section>`;
 }
@@ -536,6 +616,17 @@ async function change(op, body = {}) {
 const confirmOp = (title, desc, fn) =>
   modal(title, "<p>" + desc + "</p>", "Confirm", fn);
 async function act(a, id) {
+  if (a === "agent-grants") return permissions();
+  if (a === "agent-revoke" || a === "agent-link") {
+    const body = { id };
+    if (a === "agent-link")
+      body.project = dlg
+        .querySelector('[data-id="' + CSS.escape(id) + '"]')
+        .closest(".row")
+        .querySelector("select").value;
+    await api(a, body);
+    return permissions();
+  }
   const s = services.find((x) => x.id === id),
     run = seqs.find((x) => x.id === id);
   if (a === "page") {

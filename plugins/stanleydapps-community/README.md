@@ -2,14 +2,24 @@
 
 [Русский](README.ru.md)
 
-Ask “Were any of the latest checks unsuccessful?” or “What was the p95 response time?” The plugin reads one paired service. No account on a hosted StanleyDApps instance is necessary.
+## Choose access
 
-| Tool | Result |
-| --- | --- |
-| service_summary | Status, successes and failures since the latest target change in the sample window, p50 and p95 of successful HTTP responses |
-| service_checks | Up to 60 status codes, Unix timestamps in milliseconds and latency measurements, oldest first |
+With plugin 0.2.0 and an updated Community app or server, open **Connections → Manage agent access** as the owner. Give Claude Code and Codex separate keys. Choose a project, permissions and a lifetime of 1–720 hours. Save each key once, outside the repository. Restart the agent after changing credentials and check connection_status. Revoke and replace a key to change its permissions.
 
-Both tools take no arguments. They request fresh data on each call. They cannot read project files, service labels, notes, secrets or VPS credentials, modify services, run commands or send messages. Sample data is marked as synthetic. A successful probe does not establish recovery for all users.
+| Area | Permissions |
+|---|---|
+| Projects | Read, create or rename, delete empty projects. Creation needs all projects. Moving services also requires VPS editing and all projects. |
+| Files | List, read, create, replace, rename and delete explicitly linked files. Link existing files in Connections. Even workspace grants cannot see unlinked files. UTF-8 or Base64, up to 5 MiB per file. |
+| VPS | View grouped services, checks, metrics where available and event history. Edit labels, pause or resume checks, delete services without sequences. On the server, create services and pair the connector as owner. |
+| Sequences | Read, create, edit, delete and run checklists. Optional lifetime in minutes. Use the current step and since for transitions. A fresh passing check is required to finish. |
+
+Changes require explicit confirmation in the plugin. A grant holder can supply that flag directly. Grant only the rights you trust the holder to exercise. Labels, linked file contents and steps may be sent to your AI provider. The vault, probe credentials, raw shell and arbitrary HTTP requests are excluded. Connections shows recent tool use without arguments. Revocation cannot recall results or stop work already accepted.
+
+Server-only VPS control requires a separate permission and an opt-in connector. See the server operations guide in docs/OPERATIONS.md in the Community source. For example, a literal systemd:restart step uses execute_vps_sequence_step, followed by get_vps_execution. A local desktop workspace has no probe queue or direct S3 access through this plugin.
+
+## Legacy monitoring key
+
+The existing 24-hour service key still exposes only service_summary and service_checks. Old clients require a local update for management.
 
 ## Install
 
@@ -33,7 +43,7 @@ Restart the agent. There are no npm dependencies to install for this plugin. The
 
 ## Connect
 
-Open **Connections → Agent access** in Community and create a read-only key for one service. It expires in 24 hours. Issuing another key for that service replaces the first. To use the same service in both clients, configure the same key separately in each. Revocation affects both. Never enter an owner key, a device or probe key, or a key from a different edition.
+Use only the Community key created above. Never enter a device, owner, probe or private account key.
 
 ### Windows with PowerShell 7
 
@@ -60,6 +70,6 @@ Explicit environment settings take priority over Windows setup. Clear all three 
 
 ## Check and disconnect
 
-Ask the agent to run service_summary from stanleydapps-community. If access fails, check the selected source, key lifetime and whether the local app or server contains the paired service. For a server on another machine, establish a local tunnel first. An Android-only local workspace uses manual sharing via Stanley Assist.
+Ask for connection_status with a management key or service_summary with a legacy service key. If access fails, check the selected source, key lifetime and whether the local app or server contains the paired service. For a server on another machine, establish a local tunnel first. An Android-only local workspace uses manual sharing via Stanley Assist.
 
 Revoke access under **Connections**. The next call should fail. The model provider may retain previous results. Remove saved copies separately before uninstalling the plugin.

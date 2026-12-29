@@ -1,6 +1,6 @@
 {
   "name": "stanleydapps-community-local",
-  "description": "Read-only monitoring for StanleyDApps Community.",
+  "description": "Scoped management for StanleyDApps Community.",
   "owner": {
     "name": "StanleyDApps Community"
   },
@@ -8,8 +8,8 @@
     {
       "name": "stanleydapps-community",
       "source": "./plugins/stanleydapps-community",
-      "description": "Read recent service checks and summarize response times for one StanleyDApps Community service.",
-      "version": "0.1.0"
+      "description": "Manage projects, linked files, monitored services and sequences with explicit Community permissions.",
+      "version": "0.2.0"
     }
   ]
 }

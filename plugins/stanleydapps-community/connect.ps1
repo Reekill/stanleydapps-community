@@ -32,7 +32,7 @@ if ($ServerPort) {
 } elseif (!(Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'StanleyDApps Community\stanleydapps-community.exe') -PathType Leaf)) {
     throw 'Install the Community MSI first, or use -ServerPort for your local Community server.'
 }
-$secret = Read-Host 'Community read-only key from Connections' -AsSecureString
+$secret = Read-Host 'Community agent key from Connections' -AsSecureString
 try {
     $value = [Net.NetworkCredential]::new('', $secret).Password.Trim()
     if ($value -cnotmatch '^[a-f0-9]{64}$') { throw 'Invalid key format.' }

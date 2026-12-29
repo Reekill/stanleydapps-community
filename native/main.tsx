@@ -64,6 +64,7 @@ import { Reports } from "./Reports";
 import mark from "./mark.svg";
 import defaultHelmet from "./astronaut.svg";
 const astronaut=document.documentElement.dataset.helmet || defaultHelmet;
+import { AgentGrants } from "./AgentGrants";
 import { Projects, HostActions, type Project } from "./Projects";
 import { Gateway, type Kind } from "./Gateway";
 import "./style.css";
@@ -1007,6 +1008,7 @@ function Workspace() {
               </button>
             )}
           </section>
+          <AgentGrants projects={projects || []} server={Boolean(remote || mobile)} />
           <section className="panel">
             <h2>
               <KeyRound /> {t("Agent access")}{" "}

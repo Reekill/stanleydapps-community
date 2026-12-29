@@ -34,7 +34,7 @@ Community is free under Apache-2.0. These clients use Rust, Tauri 2 and an embed
 - **Settings → Navigation** stores the order on the current device. Drag by the dotted handle or use the arrows. Uncheck a section to hide its menu entry. Settings stays available. The first visible section opens at launch. Up to four appear on the phone bar and the rest under More. Desktop uses the same order. Reset navigation restores defaults. This preference does not limit permissions or disable monitoring.
 - **Projects** groups services across hosts. Create a project, choose Move next to a service and select its destination. Removing a project keeps its services and history. Projects are separate in each workspace. Pair a 0.3 or newer server to use this feature remotely.
 - **VPS** pauses and resumes selected checks on a single host, up to 80 per change. Each change is logged. To manage actual user services use the optional [gateway](gateways.md).
-- **Files** opens an editable excerpt of UTF-8 text from device storage, the server or a directly connected S3 bucket. Up to 2,000 characters are prefilled. Only the reviewed text, up to 8,000 bytes, goes to the Android chooser or desktop clipboard. A receiving app may retain it. Do not share credentials. The agent key never grants access to files, gateways or the vault.
+- **Files** opens an editable excerpt of UTF-8 text from device storage, the server or a directly connected S3 bucket. Up to 2,000 characters are prefilled. Only the reviewed text, up to 8,000 bytes, goes to the Android chooser or desktop clipboard. A receiving app may retain it. Do not share credentials. The legacy service key cannot read files. A separate management grant can access linked files. Neither grants gateway or vault access.
 
 ## Data and access
 
@@ -44,7 +44,8 @@ Community is free under Apache-2.0. These clients use Rust, Tauri 2 and an embed
 - Device Files can connect directly to a path-style S3 endpoint. Use a dedicated bucket and a restricted key for listing and reading, writing and deleting objects under community-device/. Only objects named with the client's UUID prefix are displayed. Credentials remain in the Files view for that session. The optional server has separate S3 configuration.
 - Android sets FLAG_SECURE for the whole activity, including the vault. This can prevent ordinary screenshots and screen casting. Treat debug builds and device debugging access as sensitive.
 - The Android share sheet offers a reviewed text summary of recent checks. Choose Stanley Assist if installed. It is a separate application. No automatic sending, built-in chat or model account is included.
-- Desktop local MCP runs the installed executable with the --mcp argument and DESK_AGENT_KEY in the child environment. Use a scoped key from Connections. The service_checks tool exposes check samples and state for one service. Keys expire in 24 hours and can be revoked. Server mode uses the separate server bridge. Never paste keys in the command line or commit them.
+- For Claude Code and Codex use [management grants](../plugins/stanleydapps-community/README.md) on desktop or in the server owner dashboard. Paired phones cannot issue or revoke these grants.
+- Legacy desktop local MCP runs the installed executable with the --mcp argument and DESK_AGENT_KEY in the child environment. Use a scoped key from Connections. The service_checks tool exposes check samples and state for one service. Keys expire in 24 hours and can be revoked. Server mode uses the separate server bridge. Never paste keys in the command line or commit them.
 
 ## Build locally
 

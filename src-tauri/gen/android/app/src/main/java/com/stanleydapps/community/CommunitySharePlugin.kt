@@ -1,0 +1,82 @@
+package com.stanleydapps.community
+
+import android.app.Activity
+import android.content.Intent
+import app.tauri.annotation.Command
+import app.tauri.annotation.InvokeArg
+import app.tauri.annotation.TauriPlugin
+import app.tauri.plugin.Invoke
+import app.tauri.plugin.JSObject
+import app.tauri.plugin.Plugin
+
+@InvokeArg
+class CommunityShareArgs { lateinit var text: String }
+
+@TauriPlugin
+class CommunitySharePlugin(private val host: Activity) : Plugin(host) {
+    @Command
+    fun backup(invoke:Invoke){
+        if(android.os.Build.VERSION.SDK_INT<29){invoke.resolve(JSObject());return}
+        val name=invoke.parseArgs(CommunityShareArgs::class.java).text
+        kotlin.concurrent.thread {
+            val resolver=host.contentResolver
+            var pending:android.net.Uri?=null
+            try{
+                require(Regex("backup-[a-f0-9]{32}[.]sdab").matches(name))
+                val src=java.io.File(host.cacheDir,name)
+                require(src.length() in 58L..17825792L)
+                src.inputStream().use { val magic=ByteArray(13);java.io.DataInputStream(it).readFully(magic);require(String(magic)=="SDA-BACKUP-1\n") }
+                val stamp=java.text.SimpleDateFormat("yyyyMMdd-HHmmss",java.util.Locale.US).format(java.util.Date())
+                val label="Workspace-"+stamp+"-"+name.substring(7,13)+".sdab"
+                val values=android.content.ContentValues().apply{
+                    put("_display_name",label)
+                    put("mime_type","application/octet-stream")
+                    put("is_pending",1)
+                }
+                val uri=checkNotNull(resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,values))
+                pending=uri
+                val copied=src.inputStream().use{input->checkNotNull(resolver.openOutputStream(uri,"w")).use{output->input.copyTo(output)}}
+                require(copied==src.length() && copied>0L)
+                values.clear()
+                values.put("is_pending",0)
+                check(resolver.update(uri,values,null,null)==1)
+                pending=null
+                invoke.resolve(JSObject().apply{put("name","Downloads/"+label)})
+            }catch(e:Exception){
+                pending?.let{runCatching{resolver.delete(it,null,null)}}
+                invoke.reject("Failed to save encrypted copy")
+            }
+        }
+    }
+    @Command
+    fun compose(invoke:Invoke){
+        val kind=invoke.parseArgs(CommunityShareArgs::class.java).text
+        host.runOnUiThread {
+            try {
+                val intent=when(kind){
+                    "mail"->Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:"))
+                    "phone"->Intent(Intent.ACTION_DIAL)
+                    else->error("Unsupported target")
+                }
+                host.startActivity(intent)
+                invoke.resolve(JSObject())
+            } catch(e:Exception){invoke.reject("App unavailable")}
+        }
+    }
+    @Command
+    fun share(invoke: Invoke) {
+        val args = invoke.parseArgs(CommunityShareArgs::class.java)
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, args.text)
+        }
+        host.runOnUiThread {
+            try {
+                host.startActivity(Intent.createChooser(send, "Share with Stanley Assist"))
+                invoke.resolve(JSObject())
+            } catch (error: Exception) {
+                invoke.reject("No share target is available.")
+            }
+        }
+    }
+}

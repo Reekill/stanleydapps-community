@@ -1,0 +1,16 @@
+{
+  "identifier": "community",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "notification:default",
+    "dialog:allow-save",
+    "dialog:allow-open",
+    "fs:allow-write-file",
+    "fs:allow-read-file",
+    {"identifier":"fs:scope","allow":[{"path":"$APPCACHE/backup-*.sdab"}]},
+    {"identifier":"fs:allow-remove","allow":[{"path":"$APPCACHE/backup-*.sdab"}]}
+  ]
+}

@@ -1,0 +1,22 @@
+<svg fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="18 18 72 72" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="38" y1="16" x2="65" y2="96"><stop stop-color="#10756F"/><stop offset=".5" stop-color="#074441"/><stop offset="1" stop-color="#021E25"/></linearGradient><linearGradient id="shell" gradientUnits="userSpaceOnUse" x1="38" y1="34" x2="65" y2="77"><stop stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D5F6F0"/><stop offset="1" stop-color="#58A69E"/></linearGradient><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="38" y1="34" x2="65" y2="77"><stop stop-color="#129787"/><stop offset=".5" stop-color="#071D24"/><stop offset="1" stop-color="#000C13"/></linearGradient><linearGradient id="alloy" gradientUnits="userSpaceOnUse" x1="38" y1="34" x2="65" y2="77"><stop stop-color="#94EBDD"/><stop offset=".5" stop-color="#519C94"/><stop offset="1" stop-color="#105358"/></linearGradient><clipPath id="mask"><rect x="18" y="18" width="72" height="72" rx="17"/></clipPath></defs><g clip-path="url(#mask)"><path fill="url(#bg)" d="M0,0H108V108H0Z"/>
+<path fill="#36F7C4" d="M23,67C32,51 76,31 85,44C75,35 36,53 23,67Z"/><g transform="rotate(0 54 54)"><path fill="url(#alloy)" d="M31,46L34,46L34,64L29,60L28,50Z"/>
+<path fill="url(#alloy)" d="M38,70L66,75L63,79L34,74Z"/>
+<path fill="url(#shell)" d="M31,50C31,37 41,28 54,28C63,28 70,32 74,39L68,40L58,48L51,60L60,69L71,66L71,70L66,75L39,70L39,66L32,61Z"/>
+<path fill="#FFFFFF" d="M31,50C31,38 41,28 54,28C59,28 63,29 67,32C54,28 42,35 39,43L36,56Z"/>
+<path fill="url(#alloy)" d="M32,48L37,49L49,61L59,68L67,74L39,69L39,66L32,61Z"/>
+<path fill="#04272C" d="M43,44L58,38L73,37L76,40L79,50L76,62L71,66L57,68L48,56Z"/>
+<path fill="url(#glass)" d="M50,49L58,41L73,38Q84,50 76,62L71,65L59,67L51,58Z"/>
+<path fill="#059782" d="M52,48L59,41L73,38Q77,43 78,48Q70,41 52,48Z"/>
+<path fill="#36F7C4" d="M54,46Q66,38 75,42L73,39L60,41Z"/>
+<path fill="#36F7C4" d="M54,54Q65,49 78,50Q66,51 55,56Z"/>
+<path fill="#059782" d="M55,56Q68,50 78,50Q65,53 59,61Z"/>
+<path fill="#BCFFF1" d="M57,54Q68,49 78,50Q68,50 57,54Z"/>
+<path fill="#BCFFF1" d="M73,38Q84,50 76,62Q81,50 73,38Z"/>
+<path fill="url(#shell)" d="M43,56L52,56L59,65L72,63L76,61L75,66L67,74L46,69Z"/>
+<path fill="url(#alloy)" d="M50,59L58,68L74,65L67,73L57,71Z"/>
+<path fill="#04272C" d="M61,69L71,67L69,69L62,70Z"/>
+<path fill="url(#shell)" d="M32.6,52a10.4,10.4 0 1,0 20.8,0a10.4,10.4 0 1,0 -20.8,0"/>
+<path fill="#04272C" d="M34.1,52a8.9,8.9 0 1,0 17.8,0a8.9,8.9 0 1,0 -17.8,0"/>
+<path fill="#FFFFFF" d="M48.7,46.8L46.6,49.4H41.1L47.8,52.2V54.7L45.4,57.2H37.3L39.4,54.6H44.9L38.2,51.8V49.3L40.6,46.8Z"/>
+<path fill="none" d="M24,66C18,77 38,74 55,67C75,59 86,50 85,45C92,53 71,65 55,71C37,78 16,79 24,66Z" stroke="#04272C" stroke-width="1.45"/>
+<path fill="#36F7C4" d="M24,66C18,77 38,74 55,67C75,59 86,50 85,45C92,53 71,65 55,71C37,78 16,79 24,66Z"/></g></g></svg>

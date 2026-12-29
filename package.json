@@ -1,0 +1,42 @@
+{
+  "name": "stanleydapps-community",
+  "version": "0.5.7",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "test:actions": "npm run native:build && node test/actions.mjs",
+    "test:surfaces": "npm run native:build && node test/surfaces.mjs",
+    "start": "node src/server.js",
+    "key": "node src/key.js",
+    "test": "node --test test/api.test.js",
+    "e2e": "playwright test",
+    "format": "prettier --write src public test playwright.config.js",
+    "tauri": "tauri",
+    "native:build": "vite build native --outDir ../dist --emptyOutDir",
+    "native:check": "tsc -p native --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-dialog": "2.9.0",
+    "@tauri-apps/plugin-fs": "2.8.0",
+    "@tauri-apps/plugin-notification": "2.8.1",
+    "@tauri-apps/plugin-updater": "2.14.1",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1197.0"
+  }
+}

@@ -1,0 +1,99 @@
+/* Common controls for both shells, including the on-device workspace. */
+:root.device-mode{
+  color:#ecf3ff; background:#070f1d; --blue:#88bcff; --line:#243c59;
+  --muted:#a6b9d6; --sheet:#0e1b30;
+}
+.device-mode body{background:radial-gradient(ellipse at 95% 0%,#122644 0,transparent 440px),#070f1d}
+.device-mode :is(.panel,dialog,.layout,.service,.workspace-shell~nav,.hubbox,.review,aside,button:not(.primary,.quiet,.chosen,.on,.upload)){background-color:var(--sheet)}
+.device-mode :is(.workspace-shell .prefs label select,select,input,textarea,.languages){background:#081527;color:inherit}
+.device-mode :is(.languages button[aria-pressed=true],.workspace-shell~nav button.chosen,button.on,.step:not(.current) span){background:#1b375c;color:#b4d5ff}
+.device-mode :is(.empty,.hero){background:linear-gradient(125deg,#0f223f,#183d69);border-color:#284567}
+.device-mode :is(.hero p,.hero small,.hero span,p,small){color:var(--muted)}
+.device-mode .mast small{color:var(--blue)}
+.device-mode .mast>.languages button:not([aria-pressed=true]){background:none}
+.device-mode .mast>button{font-size:13px;color:var(--blue)}
+.device-mode .workspace-shell~nav button:not(.chosen){background:none}
+:is(.workspace-shell,.account-shell,.login,dialog) :is(input,select,textarea,button,summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:is(.workspace-shell,.account-shell,dialog) :is(input,select,textarea,button,summary){scroll-margin-block:78px 110px;max-width:100%}
+:is(.workspace-shell,.account-shell,dialog) :is(summary,button){overflow-wrap:anywhere;white-space:normal;touch-action:manipulation}
+:is(.workspace-shell,.account-shell,dialog) :is(button,summary):active:not(:disabled){filter:brightness(1.18)}
+:is(.workspace-shell,.account-shell,dialog) :is(form,.hubbox,.actions,.line,.pair,.row,.stack)>*{min-width:0}
+:is(.workspace-shell,.account-shell,dialog) :is(label,.hubbox,.panel,.sheet,p,small,pre){overflow-wrap:anywhere}
+:is(.workspace-shell,.account-shell,dialog) label:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.4}
+:is(.workspace-shell,.account-shell,dialog) label>input[type=checkbox]{flex:0 0 20px;margin:0;width:20px;height:20px;accent-color:var(--blue)}
+.workspace-shell .panel:not(.empty),.hub .hubbox{border-radius:17px}
+.workspace-shell .panel h2>svg,.hub h2>svg{color:var(--blue);margin-right:5px}
+.workspace-shell .panel button:not(.quiet,.row),.workspace-shell .gateway-tabs button,.workspace-shell .mast>button,.workspace-shell .filters button,.account-shell .operation>summary,dialog form button{min-height:44px;border-radius:12px}
+.workspace-shell .gateway-tabs{padding:4px;background:#0003;border:1px solid var(--line);border-radius:15px;gap:4px}
+.workspace-shell .gateway-tabs button{padding:8px 4px;gap:6px;font-size:13px}
+.workspace-shell .gateway-tabs .on{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.workspace-shell .gateway-tabs+h2{margin-top:18px}
+.workspace-shell .actions.action-grid,.confirm-row{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px
+}
+.workspace-shell .action-grid .primary{grid-column:1/-1;grid-row:1}
+.workspace-shell .action-grid button:last-child:nth-child(even):not(.primary){grid-column:1/-1}
+.workspace-shell .actions.service-controls{margin:12px 0;padding:0 0 4px;gap:10px;justify-content:space-between}
+.workspace-shell .actions.service-controls button{min-height:44px}
+.workspace-shell :is(.service-controls,.action-grid,.confirm-row,.hub) button.danger{background:#fa826610;color:#ffafa5;border:1px solid #fa826642}
+.workspace-shell .confirm-row{padding:12px;background:#fa82660d;border:1px solid #fa826656;border-radius:14px}
+.confirm-row strong{grid-column:1/-1}
+.workspace-shell .checklist>small{display:block;line-height:1.5;margin:4px 0}
+.workspace-shell .checklist .step{min-height:46px;margin:0;border-bottom:1px solid var(--line);padding:9px 0}
+.workspace-shell .checklist .step span{color:var(--blue);flex:none}
+.workspace-shell .checklist .step.current span{color:#051719}
+.list-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(124px,37%);align-items:center;gap:9px;margin:14px 0}
+.list-tools :is(.search,input[type=search],select){width:100%;min-width:0;margin:0;min-height:48px;font-size:15px}
+.list-tools select{padding:8px 7px;border:1px solid var(--line);background:var(--sheet,var(--panel));color:inherit;border-radius:12px}
+.account-shell .list-tools .search input{min-width:0}
+.account-shell .hub .operation>summary{margin:0;font-size:15px;font-weight:550}
+.account-shell .operation[open]>summary{border-color:#4471aa;background:#193456;color:#e2efff}
+.account-shell .operation>summary svg{margin:0;flex:none;width:18px}
+.account-shell .operation form>button{padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:12px;justify-content:center}
+.account-shell .operation form>label,.workspace-shell .hub form>label{font-size:14px;line-height:1.4;font-weight:550}
+.account-shell .operation form>label:has(>input[required][type=checkbox]){background:#ffb35e0a;border:1px solid #ffb35e42;border-radius:12px;padding:11px;color:#ffdaa5}
+.account-shell .hubbox.automation{display:grid;gap:8px;padding:16px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.automation>*{grid-column:1/-1}
+.automation>strong{font-size:17px;grid-column:1}
+.automation .automation-state{grid-column:2;max-width:125px;display:flex;gap:6px;align-items:center;margin:0}
+.automation-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.automation .automation-state[data-state=paused]{color:#ffca80}
+.automation .automation-state[data-state=active]{color:#65e2c2}
+.automation>.operation{margin-top:6px}
+.workspace-shell .hub form label>:is(input:not([type=checkbox]),select){font-size:16px;margin-top:6px}
+.workspace-shell .hub .hubbar button:first-child:has(svg),.workspace-shell .hub form button[type=submit]{background:var(--blue);border-color:transparent;color:#051719;font-weight:650}
+.workspace-shell .hub .hubbar button[aria-pressed]{flex:1}
+.workspace-shell .hub .hubbar button[aria-pressed=true]{background:color-mix(in srgb,var(--blue) 13%,transparent)}
+.workspace-shell .hub .hubbox{padding:16px}
+.workspace-shell .hub .hubbox>p{font-size:14px}
+.workspace-shell~dialog:not(.editor){padding:18px;max-height:min(88dvh,850px);overscroll-behavior:contain}
+.workspace-shell~dialog>.line:first-child{padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px}
+.workspace-shell~dialog>.line:first-child button,dialog .dialogHead button{min-width:44px;min-height:44px}
+.workspace-shell~dialog form>button.primary{min-height:48px}
+@media(max-width:380px){
+ .list-tools{grid-template-columns:minmax(0,1fr)}
+ .workspace-shell .gateway-tabs button{flex-direction:column;line-height:1.24}
+ .workspace-shell .panel .pair,.workspace-shell~dialog .pair{grid-template-columns:minmax(0,1fr)}
+ .workspace-shell .actions.action-grid{grid-template-columns:minmax(0,1fr)}
+ .workspace-shell .action-grid .primary{grid-row:auto;order:-1}
+}
+@media(max-width:470px){
+ .workspace-shell header:has(.actions>.primary) {align-items:center;flex-wrap:wrap;gap:12px}
+ .workspace-shell header .actions:has(.primary){margin:0;gap:9px;flex:1 0 auto}
+ .workspace-shell header .actions>.primary{min-height:44px;flex:1}
+ .workspace-shell header .actions>button:has(svg:only-child):not(.primary){min-width:44px;display:inline-flex;min-height:44px}
+}
+.workspace-shell .file-source{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#0003;border:1px solid var(--line);border-radius:15px;margin:0 0 14px}
+.workspace-shell .file-source button{min-height:44px;border-radius:11px;border:0;font-size:14px;background:none;color:var(--muted)}
+.workspace-shell .file-source button.primary{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.workspace-shell .vault form>strong{font-size:17px;margin-top:4px}
+.workspace-shell .vault .actions:has(input){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-block:16px}
+.workspace-shell .vault .actions input{margin:0;min-width:0;font-size:15px}
+.drive dialog button.danger{color:#ffb1aa;background:#fa826616;border:1px solid #fa826666;min-height:44px}
+.account-shell .host .operation summary{font-size:15px;margin:0}
+.account-shell .host .operation{margin:12px 0}
+.account-shell .host .hub,.account-shell>.hub{gap:10px}
+.account-shell .sheet .operation{margin:10px 12px}
+.account-shell .operation label[hidden]{display:none}
+.account-shell .operation form input,.account-shell .operation form textarea,.workspace-shell .hub form label input,.workspace-shell .hub form label select{font-weight:400}
+@media(max-width:380px){.workspace-shell .vault .actions:has(input){grid-template-columns:minmax(0,1fr)}}

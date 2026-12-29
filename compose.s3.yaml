@@ -1,0 +1,4 @@
+services:
+  desk:
+    env_file:
+      - .env.s3

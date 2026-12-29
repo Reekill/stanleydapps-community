@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?if $(sys.BUILDARCH) = x64 ?>
+    <?define Win64 = "yes" ?>
+  <?else?>
+    <?error Community packages are currently built for Windows x64. ?>
+  <?endif?>
+  <Product Id="*" Name="{{product_name}}" Manufacturer="{{manufacturer}}" Language="1033"
+           UpgradeCode="{{upgrade_code}}" Version="{{version}}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" />
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer Community version is installed." />
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="Community.ico" SourceFile="{{icon_path}}"/>
+    <Property Id="ARPPRODUCTICON" Value="Community.ico"/>
+    <Property Id="WEBVIEW">
+      <RegistrySearch Id="MachineRuntime" Root="HKLM" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="no"/>
+      <RegistrySearch Id="UserRuntime" Root="HKCU" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="no"/>
+    </Property>
+    <Condition Message="Install Microsoft Edge WebView2 Runtime before installing Community.">Installed OR WEBVIEW</Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="LocalAppDataFolder">
+          <Directory Id="INSTALLDIR" Name="{{product_name}}">
+            <Component Id="App" Guid="774DB291-9C39-42DC-864F-5B03124F01A6" Win64="yes">
+              <File Id="AppExe" Source="{{main_binary_path}}" Checksum="yes"/>
+              <File Id="WebviewLoader" Source="$(sys.SOURCEFILEDIR)..\..\WebView2Loader.dll"/>
+              <RegistryValue Root="HKCU" Key="Software\StanleyDApps\CommunityMSI" Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes"/>
+              <Shortcut Id="StartCommunity" Directory="ProgramMenuFolder" Name="{{product_name}}" Target="[#AppExe]" WorkingDirectory="INSTALLDIR" Icon="Community.ico">
+                <ShortcutProperty Key="System.AppUserModel.ID" Value="{{bundle_id}}"/>
+              </Shortcut>
+              <RemoveFolder Id="CleanApp" Directory="INSTALLDIR" On="uninstall"/>
+            </Component>
+          </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Community" Title="{{product_name}}" Level="1">
+      <ComponentRef Id="App"/>
+    </Feature>
+    <UIRef Id="WixUI_InstallDir"/>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="5">1</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="5">NOT Installed</Publish>
+    </UI>
+  </Product>
+</Wix>

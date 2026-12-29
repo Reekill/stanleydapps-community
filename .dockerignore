@@ -1,0 +1,9 @@
+**
+!src/
+!src/*.js
+!public/
+!public/*
+!package.json
+!package-lock.json
+!LICENSE
+!NOTICE

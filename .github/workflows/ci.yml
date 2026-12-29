@@ -1,0 +1,74 @@
+name: Verify Community
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: python3 scripts/preflight.py
+      - run: npm ci --ignore-scripts
+      - run: npm run native:check
+      - run: npm run native:build
+      - run: npm test
+      - run: python3 -m unittest discover -s test -p 'test_*.py'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: node test/actions.mjs
+      - run: node test/check-updates.mjs
+      - run: docker compose up --build -d --wait
+      - run: curl -fsS http://127.0.0.1:8787/healthz
+      - if: always()
+        run: docker compose down -v
+  # Manual validation only. No release, upload, production secrets or deployments.
+  packages:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [windows, android, macos]
+    runs-on: ${{ matrix.target == 'macos' && 'macos-latest' || 'windows-latest' }}
+    timeout-minutes: 100
+    env:
+      SDA_CHANNEL: internal
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - if: matrix.target != 'macos'
+        run: npm ci --ignore-scripts
+      - if: matrix.target == 'windows'
+        shell: pwsh
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          $env:RUSTUP_TOOLCHAIN='stable-x86_64-pc-windows-gnu'
+          if (!(Get-Command gcc -ErrorAction Ignore)) { throw 'Install MinGW-w64' }
+          ./scripts/build-windows.ps1
+      - if: matrix.target == 'android'
+        shell: pwsh
+        run: |
+          $env:JAVA_HOME=$env:JAVA_HOME_17_X64
+          $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+          $env:NDK_HOME="$env:ANDROID_HOME\ndk\27.1.12297006"
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          ./scripts/build-android.ps1
+      - if: matrix.target == 'macos'
+        run: bash scripts/build-macos.sh

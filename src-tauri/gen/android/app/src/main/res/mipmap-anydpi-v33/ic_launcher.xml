@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@drawable/space_sky"/>
+  <foreground android:drawable="@drawable/space_helmet"/>
+  <monochrome android:drawable="@drawable/space_themed"/>
+</adaptive-icon>

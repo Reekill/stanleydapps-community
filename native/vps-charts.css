@@ -1,0 +1,220 @@
+.vp-charts,
+.vp-plots,
+.vp-graph,
+.vp-empty,
+.vp-source {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+.vp-charts {
+  margin: 12px 0;
+  background: var(--panel, #0c2429);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(12px, 2vw, 20px);
+  font-variant-numeric: tabular-nums;
+}
+.vp-charts h2,
+.vp-name,
+.vp-controls,
+.vp-values,
+.vp-axis,
+.vp-tabs,
+.vp-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vp-charts h2 {
+  font-size: 18px;
+}
+.vp-charts svg,
+.vp-controls button {
+  color: var(--blue);
+}
+.vp-charts small,
+.vp-axis,
+.vp-empty,
+.vp-source small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.vp-charts .vp-warn {
+  color: #ffc17d;
+}
+.vp-charts select,
+.vp-source input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 43px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.25;
+  background: var(--panel, #061b20);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.vp-graph {
+  border: 1px solid var(--line);
+  background: #030b151f;
+  padding: 13px;
+  border-radius: 14px;
+  gap: 7px;
+}
+.vp-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+.vp-name svg,
+.vp-charts h2 svg {
+  height: 18px;
+  width: 18px;
+}
+.vp-values,
+.vp-axis {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.vp-values b {
+  font-size: 17px;
+}
+.vp-axis {
+  font-size: 11px;
+}
+.vp-graph .vp-trace {
+  min-height: 76px;
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  margin: 8px 5px;
+  user-select: none;
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 50%;
+  box-shadow: 0 1px var(--line);
+}
+.vp-trace:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+}
+.vp-graph .vp-trace svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+  color: inherit;
+  pointer-events: none;
+}
+.vp-trace i,
+.vp-trace b {
+  position: absolute;
+  pointer-events: none;
+}
+.vp-trace i {
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--muted);
+}
+.vp-trace b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px #041421;
+}
+.vp-controls,
+.vp-tabs,
+.vp-range {
+  justify-content: space-between;
+  text-align: center;
+  background: #020c174d;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 3px;
+}
+.vp-charts .vp-controls button,
+.vp-range button,
+.vp-tabs button {
+  font-size: 14px;
+  background: none;
+  color: var(--muted);
+  border: 0;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px;
+  min-height: 40px;
+  border-radius: 10px;
+  flex: 1;
+}
+.vp-charts .vp-controls button {
+  flex: 0 0 42px;
+  background: var(--line);
+}
+.vp-controls strong,
+.vp-controls small {
+  display: block;
+  font-size: 13px;
+}
+.vp-range button[aria-pressed="true"],
+.vp-tabs button[aria-pressed="true"] {
+  background: var(--line);
+  color: var(--blue);
+  font-weight: 600;
+}
+.vp-tabs button {
+  font-size: 13px;
+}
+.vp-disk {
+  grid-column: 1/-1;
+}
+.vp-source {
+  background: var(--panel, #0c2429);
+  padding: 14px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.vp-source summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 500;
+}
+.vp-source form {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.vp-source button,
+.vp-empty button {
+  min-height: 42px;
+  border-radius: 11px;
+  background: var(--line);
+  border: 0;
+  color: var(--blue);
+  padding: 8px;
+}
+.vp-source [role="alert"] {
+  color: #ff9784;
+}
+@media (min-width: 680px) {
+  .vp-plots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vp-graph .vp-trace {
+    min-height: 105px;
+  }
+  .vp-charts .vp-controls,
+  .vp-charts .vp-range {
+    max-width: 480px;
+    width: 100%;
+    justify-self: center;
+  }
+}

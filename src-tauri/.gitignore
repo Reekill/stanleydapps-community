@@ -1,0 +1,15 @@
+target/
+gen/schemas/
+gen/apple/
+gen/android/.idea/
+gen/android/.gradle/
+gen/android/**/build/
+gen/android/**/.cxx/
+gen/android/local.properties
+gen/android/app/src/main/jniLibs/
+gen/android/app/src/main/assets/
+gen/android/**/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.dpapi

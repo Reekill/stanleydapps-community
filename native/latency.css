@@ -1,0 +1,209 @@
+.latency {
+  margin: 14px 0;
+  padding: 16px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  border-radius: 18px;
+  background: #0c2429;
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.latency.nested-trend {
+  padding: 14px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.lat-header,
+.lat-foot,
+.lat-stats,
+.lat-focus,
+.lat-header h2,
+.lat-axis,
+.lat-foot > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.lat-header,
+.lat-foot,
+.lat-axis {
+  flex-wrap: wrap;
+}
+.lat-header h2 {
+  font-size: 18px;
+  justify-content: flex-start;
+}
+.lat-header svg,
+.lat-focus b {
+  color: var(--blue);
+}
+.latency .lat-header select {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: min(100%, 425px);
+  background: #061b20;
+  border: 1px solid var(--line);
+  color: inherit;
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.latency small,
+.lat-scale,
+.lat-axis {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+}
+.lat-axis {
+  display: flex;
+}
+.lat-stats {
+  align-items: flex-start;
+  gap: 4px;
+}
+.lat-stats > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.lat-stats strong {
+  font-size: clamp(17px, 4.5vw, 22px);
+  display: block;
+  margin-top: 3px;
+}
+.latency .lat-failed {
+  color: #ff987e;
+}
+.lat-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin: 8px 6px 0 0;
+}
+.lat-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  margin: -8px 0;
+}
+.lat-axis {
+  grid-column: 2;
+}
+.lat-plot {
+  position: relative;
+  height: clamp(105px, 15vw, 184px);
+  color: var(--blue);
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 50%;
+  box-shadow: 0 1px var(--line);
+}
+.lat-plot:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 6px;
+}
+.lat-plot > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lat-dot,
+.lat-guide {
+  position: absolute;
+  pointer-events: none;
+}
+.lat-dot {
+  background: currentColor;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.lat-error {
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 2px #0c2429;
+  color: #ff987e;
+  z-index: 1;
+}
+.lat-current {
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  box-shadow:
+    0 0 0 2px #0c2429,
+    0 0 0 3px currentColor;
+}
+.lat-guide {
+  border-left: 1px dashed #9fbfc2;
+  top: 0;
+  bottom: 0;
+}
+.lat-focus {
+  text-align: center;
+  background: #071d22;
+  padding: 6px;
+  border-radius: 14px;
+}
+.lat-focus div {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: 14px;
+}
+.latency .lat-focus button,
+.latency .lat-foot button {
+  padding: 0;
+  min-width: 40px;
+  min-height: 39px;
+  border: none;
+  border-radius: 10px;
+  background: #13373b;
+  justify-content: center;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.lat-foot > div {
+  gap: 2px;
+  background: #071d22;
+  padding: 3px;
+  border-radius: 12px;
+}
+.latency .lat-foot button {
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  min-height: 35px;
+}
+.latency .lat-foot button[aria-pressed="true"] {
+  color: #e5fff9;
+  background: #1a504e;
+}
+@media (max-width: 440px) {
+  .latency {
+    padding: 12px;
+    gap: 12px;
+  }
+  .latency .lat-foot button {
+    min-width: 35px;
+  }
+  .lat-header select {
+    width: 100%;
+  }
+  .lat-foot {
+    gap: 4px;
+  }
+  .lat-axis,
+  .lat-scale {
+    font-size: 11px;
+  }
+}

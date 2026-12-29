@@ -1,0 +1,54 @@
+.workspace-shell header{margin-bottom:18px}
+.workspace-shell .mast{margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.workspace-shell .mast strong{font-size:17px;letter-spacing:-.03em}
+.workspace-shell .mast small{font-size:12px;letter-spacing:.02em;line-height:1.18;margin-top:2px}
+.workspace-shell .mast img{width:43px;height:43px;object-fit:contain}
+.workspace-shell .mast button{min-height:40px}
+.workspace-shell .mast>.languages{padding:2px}
+.workspace-shell .mast>.languages button{min-width:38px}
+.workspace-shell .mast>button{padding-inline:10px;background:transparent}
+.workspace-shell .mode-caption{display:flex;align-items:center;gap:6px;margin:0 0 5px;color:var(--blue)}
+.workspace-shell h1{font-size:clamp(25px,6.7vw,32px);line-height:1.22;letter-spacing:-.035em}
+.workspace-shell .empty{padding:32px 18px 22px;border-radius:22px}
+.workspace-shell .empty>img{width:min(48%,170px);margin:2px auto 20px;background:transparent;border-radius:0}
+.workspace-shell .empty h2{font-size:22px;line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+.workspace-shell .empty p{font-size:15px;max-width:34ch;margin:12px auto 24px;text-wrap:pretty}
+.workspace-shell .empty .actions{display:grid;gap:10px;max-width:330px;margin:auto}
+.workspace-shell .empty .actions button{justify-content:center;min-height:47px}
+.workspace-shell .hero{border-radius:18px;overflow:hidden}
+.workspace-shell .hero img{margin:0;max-width:27%;align-self:center}
+.workspace-shell .hero h2{font-size:clamp(21px,5.2vw,28px);letter-spacing:-.025em;line-height:1.17;margin:7px 0}
+.workspace-shell .hero span,.workspace-shell .hero small{font-size:13px}
+.workspace-shell .service strong{font-size:17px;letter-spacing:-.01em}
+.workspace-shell .service .strip{height:21px}
+.workspace-shell .filters button{min-height:41px;padding-inline:13px}
+.workspace-shell .prefs{gap:0}
+.workspace-shell .prefs h2{margin-bottom:9px}
+.workspace-shell .prefs label{display:grid;grid-template-columns:minmax(0,1fr) 106px;gap:10px;align-items:center;border-top:1px solid var(--line);margin:0;padding-block:12px;font-size:14px;font-weight:500}
+.workspace-shell .prefs label select{width:100%;margin:0;padding:9px;min-height:42px;background:#081f23}
+.workspace-shell .prefs label:last-child{padding-bottom:0}
+.workspace-shell .panel:not(.empty) h2{line-height:1.25}
+.workspace-shell .panel p{font-size:14px;line-height:1.5}
+.workspace-shell~nav{background:#081e23;z-index:7;padding-top:4px}
+.workspace-shell~nav button{border-radius:12px;background:none;min-height:55px}
+.workspace-shell~nav button.chosen{background:#133537}
+.workspace-shell~nav button svg{width:21px;height:21px}
+.workspace-shell~.toast{max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;box-shadow:0 6px 30px #0005;pointer-events:none}
+@media(max-width:460px){.workspace-shell .panel:not(.empty){padding:15px}.workspace-shell .hero{padding:16px}.workspace-shell .hero img{margin-right:-3px}.workspace-shell .mast{gap:7px}.workspace-shell .mast>.languages button{padding:5px}}
+@media(max-width:359px){.workspace-shell .mast img{width:34px;height:34px}.workspace-shell .mast strong{font-size:14px}.workspace-shell .mast>.languages button{min-width:32px}.workspace-shell .mast small{font-size:11px}.workspace-shell .mast>button{padding-inline:7px}.workspace-shell .prefs label{grid-template-columns:minmax(0,1fr) 86px}}
+
+.workspace-shell .desktop-mode {display:none}
+@media (min-width:791px){
+  aside>.bottom, .workspace-shell>.mast>img, .workspace-shell>.mast>strong {display:none}
+  .workspace-shell .desktop-mode {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:550;
+    margin-right:auto;
+  }
+  .workspace-shell .desktop-mode svg {color:var(--blue);width:19px;height:19px}
+  aside .rail button:focus-visible {outline:2px solid var(--blue);outline-offset:-2px}
+}

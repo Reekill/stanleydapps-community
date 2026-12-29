@@ -1,0 +1,41 @@
+.pref-message {
+  position: fixed;
+  z-index: 999;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 9px 15px;
+  border-radius: 14px;
+  color: #f4f8ff;
+  background: #162330;
+  border: 1px solid var(--line, #354559);
+  box-shadow: 0 5px 21px #0005;
+  font: 500 14px/1.4 system-ui;
+  pointer-events: none;
+}
+.pref-message[data-state="saved"]::before {
+  content: "✓";
+  color: var(--blue, #4de2c3);
+  font-weight: 750;
+}
+.pref-message:is([data-state="read"], [data-state="error"]) {
+  background: #381f27;
+  color: #ffcdc8;
+  pointer-events: auto;
+}
+.pref-message button {
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  color: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: none;
+  cursor: pointer;
+}

@@ -1,0 +1,365 @@
+.drive {
+  --edge: var(--line, #274057);
+  --tint: var(--blue, #80baff);
+  margin: 12px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drive fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.drive button,
+.drive select,
+.drive input {
+  margin: 0;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.drive input,
+.drive textarea,
+.drive select {
+  color: inherit;
+  background: #ffffff08;
+  border: 1px solid var(--edge);
+  width: 100%;
+}
+.drive option {
+  background: #10242d;
+}
+.drive label {
+  display: grid;
+  gap: 6px;
+}
+.drive form {
+  display: grid;
+  gap: 12px;
+}
+.drive .dbar,
+.drive .dcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dbar strong {
+  flex: 1;
+}
+.drive .dbar select {
+  width: auto;
+  max-width: 34%;
+}
+.drive .dbar input {
+  width: auto;
+  flex: 1;
+}
+.drive button[aria-pressed="true"] {
+  background: #49c7bf22;
+  border: 1px solid currentColor;
+  color: var(--tint);
+}
+.drive .dcrumb {
+  flex-wrap: nowrap;
+  overflow: auto;
+}
+.drive .dcrumb button {
+  background: none;
+  color: var(--tint);
+  border: 0;
+  white-space: nowrap;
+  flex: none;
+  padding: 5px;
+}
+.ditems,
+.dmenu {
+  display: grid;
+  gap: 8px;
+}
+.dmenu,
+.gridview {
+  grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr));
+}
+.ditems > div {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--edge);
+  background: #ffffff05;
+  border-radius: 15px;
+  min-width: 0;
+}
+.drive .ditems button {
+  border: 0;
+  background: none;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 54px;
+}
+.ditems button:first-child {
+  flex: 1;
+  gap: 10px;
+}
+.ditems svg {
+  color: var(--tint);
+}
+.ditems span svg {
+  width: 13px;
+  margin-left: 5px;
+}
+.ditems small {
+  display: block;
+  color: var(--muted, #9db5ca);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.gridview > div {
+  flex-direction: column;
+}
+.drive .gridview button:first-child {
+  flex-direction: column;
+  text-align: center;
+  width: 100%;
+}
+.gridview button > svg {
+  height: 30px;
+  width: 30px;
+}
+.drive dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: 87dvh;
+  overflow: auto;
+  width: min(94%, 520px);
+  padding: 18px;
+  color: #e9faff;
+  background: var(--sheet, #0d1d32);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+}
+.drive dialog::backdrop {
+  background: #010812bf;
+  backdrop-filter: blur(5px);
+}
+.drive textarea {
+  font: 14px/1.5 monospace;
+  white-space: pre-wrap;
+  padding: 10px;
+  border-radius: 10px;
+}
+.drive p {
+  margin: 4px 0;
+}
+
+.drive .dbar.drive-head {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+.drive-head strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.drive .drive-head button {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 8px;
+  font-size: 13px;
+}
+.drive .drive-head button.cache {
+  order: 2;
+  color: var(--muted);
+  background: transparent;
+}
+.drive .drive-head button[aria-pressed] {
+  border: 0;
+  padding-inline: 7px;
+}
+.drive .drive-head button[aria-pressed="true"] {
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+}
+.drive .dbar.drive-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.28fr;
+  gap: 7px;
+}
+.drive .dbar.drive-actions button {
+  padding-inline: 4px;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.drive .dcrumb {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+}
+.drive .dcrumb button {
+  padding-inline: 0;
+  min-height: 34px;
+}
+.drive .ditems:not(.gridview) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  gap: 0;
+  background: #ffffff03;
+  padding-inline: 12px;
+}
+.drive .ditems:not(.gridview) > div {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  min-height: 61px;
+}
+.drive .ditems:not(.gridview) > div + div {
+  border-top: 1px solid var(--line);
+}
+.drive .ditems:not(.gridview) > div button:first-child {
+  padding-left: 1px;
+}
+.drive .ditems:empty {
+  display: none;
+}
+.drive .ditems button > svg:first-child {
+  color: var(--tint);
+}
+@media (max-width: 355px) {
+  .drive .dbar.drive-actions button {
+    font-size: 13px;
+  }
+  .drive .dbar.drive-actions button svg {
+    display: none;
+  }
+  .drive .drive-head button {
+    min-width: 35px;
+    padding: 6px;
+  }
+  .drive-head strong {
+    font-size: 14px;
+  }
+}
+/* Keep the native search and select boxes on the same baseline in Android WebView. */
+.drive .dbar.drive-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(92px, 26vw, 132px) 46px;
+  align-items: center;
+  gap: 8px;
+}
+.drive .drive-filters .drive-order {
+  position: relative;
+  min-width: 0;
+  display: grid;
+}
+.drive .drive-order > svg {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.drive .dbar.drive-filters :is(input[type="search"], select, button) {
+  box-sizing: border-box;
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 11px;
+  line-height: normal;
+  font:
+    400 15px/1.35 system-ui,
+    sans-serif;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+.drive .dbar.drive-filters select {
+  display: block;
+  padding-right: 26px;
+  text-overflow: ellipsis;
+}
+.drive .dbar.drive-filters input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.drive .dbar.drive-filters button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.drive .dbar.drive-filters button[aria-pressed="true"] {
+  border-color: var(--tint);
+}
+@media (max-width: 359px) {
+  .drive .dbar.drive-filters {
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) 87px 46px;
+  }
+  .drive .dbar.drive-filters :is(input[type="search"], select) {
+    padding-left: 8px;
+    font-size: 14px;
+  }
+}
+.file-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px;
+  color: var(--blue);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 550;
+  background: color-mix(in srgb, var(--blue) 6%, transparent);
+  border-radius: 14px;
+}
+.file-progress > span {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  animation: file-wait 0.86s linear infinite;
+}
+.drive .drive-refresh.loading svg {
+  animation: file-wait 1.2s linear infinite;
+}
+.drive button.file-retry {
+  justify-self: start;
+  min-width: 120px;
+  color: var(--blue);
+}
+.drive dialog .file-progress {
+  position: sticky;
+  bottom: 0;
+  background: var(--sheet, var(--panel, #0e1b30));
+}
+@keyframes file-wait {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .file-progress > span,
+  .drive .drive-refresh.loading svg {
+    animation: none;
+  }
+}

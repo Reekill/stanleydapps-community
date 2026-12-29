@@ -46,6 +46,8 @@ Use the same two files when restarting. Grant only GetObject, PutObject and Dele
 
 ## Your agent
 
+For Claude Code and Codex, see [plugin setup](../plugins/stanleydapps-community/README.md). Choose either the plugin or the manual stdio bridge below to avoid duplicate tools.
+
 From Connections create a read-only key for one service. Set DESK_AGENT_KEY in the MCP host's private environment. Configure a stdio server using command node and a single argument with the absolute path to src/mcp.js on your workstation. Node 24 is sufficient for the bridge. The default DESK_URL is http://127.0.0.1:8787. Use a local tunnel for a remote instance. The bridge supports the [MCP lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) and one tool, service_checks, without arguments.
 
 A key expires after 24 hours. Revocation prevents future requests. Previously received results may remain with the agent. Only sample status, time, latency, demo flag and state are returned. No labels, notes, files, host metrics, vault access or write operations. When using a hosted model, its provider may process the shared data. Android sharing is a separate explicit handoff, independent of MCP. The native app may require its own account and consent.

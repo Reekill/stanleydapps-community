@@ -311,7 +311,7 @@ const picker = (real = false) =>
     .join("")}</select></label>`;
 function connections() {
   return `<section class="panel"><h2>Stanley Assist</h2><p>Review a summary without labels, work notes or keys. On Android choose Stanley Assist in the share sheet. On desktop copy the summary into your preferred agent.</p>${services.length ? btn("share", "Preview summary") : ""}</section>
- <section class="panel"><h2>Read-only MCP access</h2><p>One key grants access to the latest 60 checks of one service for 24 hours. The agent can see times, status codes and latency. It cannot access the vault or change services.</p>
+ <section class="panel"><h2>Read-only MCP access</h2><p>Install the optional StanleyDApps Community plugin for Claude Code or Codex on your computer. One key grants access to the latest 60 checks of one service for 24 hours. The agent can see times, status codes and latency. It cannot access the vault or change services.</p>
  ${services.map((s) => `<div class="line row"><div>${label(s)}<small>${s.expires > Date.now() ? "Active until " + time(s.expires) + " UTC" : "No active key"}</small></div><div class="buttons">${s.expires > Date.now() ? btn("revoke-reader", "Revoke", s.id) : btn("reader", "Create key", s.id)}</div></div>`).join("")}</section>`;
 }
 function render() {

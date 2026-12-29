@@ -1023,6 +1023,15 @@ function Workspace() {
                     )}{" "}
               {t("Each read-only key expires in 24 hours.")}{" "}
             </p>
+            <details className="agent-plugins">
+              <summary>Claude Code · Codex</summary>
+              <p>{t("Install the Community plugin on your computer. It can read up to 60 checks for one service and summarize failures and response times.")}</p>
+              <p>{mobile && !remote
+                ? t("Use server mode for plugins. For local phone data, share a summary with Stanley Assist.")
+                : t("Create a key below. Use the plugin setup on your computer. Never send the key in chat. Revoke it here to stop access.")}</p>
+              <small>{t("Setup guide in the Community repository")}</small>
+              <code>plugins/stanleydapps-community/{t("README.md")}</code>
+            </details>
             {(!mobile || remote) &&
               services.map((s) => (
                 <div className="row" key={s.id}>

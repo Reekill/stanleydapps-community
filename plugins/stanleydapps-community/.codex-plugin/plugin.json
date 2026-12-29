@@ -1,0 +1,12 @@
+{
+  "name": "stanleydapps-community",
+  "version": "0.1.0",
+  "description": "Read recent service checks and summarize response times for one StanleyDApps Community service.",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "StanleyDApps Community",
+    "shortDescription": "Monitor one service with a revocable, read-only key"
+  }
+}

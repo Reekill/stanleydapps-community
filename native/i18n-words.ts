@@ -130,6 +130,14 @@ export const words: Record<string, string> = {Planner:"Календарь",Analy
     "Выберите сервис в обзоре и проверьте сводку перед отправкой. Файлы, имена и заметки в неё не входят.",
   Review: "Проверить",
   "Agent access": "Доступ агента",
+  "Install the Community plugin on your computer. It can read up to 60 checks for one service and summarize failures and response times.":
+    "Установите плагин Community на компьютере. Он видит до 60 проверок одного сервиса и может показать сбои и время отклика.",
+  "Use server mode for plugins. For local phone data, share a summary with Stanley Assist.":
+    "Для плагинов подключите сервер Community. Сводку с телефона можно передать в Stanley Assist.",
+  "Create a key below. Use the plugin setup on your computer. Never send the key in chat. Revoke it here to stop access.":
+    "Создайте ключ ниже и укажите его в настройках плагина на компьютере. Не отправляйте ключ в чат. Чтобы закрыть доступ, отзовите ключ здесь.",
+  "Setup guide in the Community repository": "Инструкция в репозитории Community",
+  "README.md": "README.ru.md",
   "Use the local command-line MCP bridge with a key below.":
     "Используйте локальный мост MCP с ключом ниже.",
   "Use a Community server for MCP, or share a summary directly from your phone.":

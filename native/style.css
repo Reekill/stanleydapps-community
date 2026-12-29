@@ -1031,3 +1031,20 @@ dialog,
     max-width: 45vw;
   }
 }
+
+.agent-plugins {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.agent-plugins summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.agent-plugins code {
+  display: block;
+  margin-top: 4px;
+  font-size: .85em;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "stanleydapps-community-local",
+  "interface": {
+    "displayName": "StanleyDApps Community"
+  },
+  "plugins": [
+    {
+      "name": "stanleydapps-community",
+      "source": {
+        "source": "local",
+        "path": "./plugins/stanleydapps-community"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

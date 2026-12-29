@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "stanleydapps-community": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "scripts/server.mjs",
+        "codex"
+      ],
+      "env_vars": [
+        "DESK_AGENT_KEY",
+        "DESK_URL",
+        "SDA_COMMUNITY_APP"
+      ],
+      "cwd": "."
+    }
+  }
+}

@@ -12,7 +12,7 @@
     "test:surfaces": "npm run native:build && node test/surfaces.mjs",
     "start": "node src/server.js",
     "key": "node src/key.js",
-    "test": "node --test test/api.test.js",
+    "test": "node --test test/api.test.js test/community-plugin.test.js",
     "e2e": "playwright test",
     "format": "prettier --write src public test playwright.config.js",
     "tauri": "tauri",

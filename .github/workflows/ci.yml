@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [windows, android, macos]
+        target: ${{ fromJSON(inputs.platform == 'android' && '["android"]' || inputs.platform == 'windows' && '["windows"]' || inputs.platform == 'macos' && '["macos"]' || '["windows","android","macos"]') }}
     runs-on: ${{ matrix.target == 'macos' && 'macos-latest' || 'windows-latest' }}
     timeout-minutes: 100
     env:
@@ -78,7 +78,7 @@ jobs:
             $sdkManagerPath=Get-ChildItem "$env:ANDROID_HOME/cmdline-tools/*/bin/sdkmanager.bat" | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
           }
           if (!$sdkManagerPath) {throw "Android command line tools missing"}
-          & $sdkManagerPath "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
+          & $sdkManagerPath "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006"
           if ($LASTEXITCODE) {throw "Android SDK setup failed"}
           rustup target add aarch64-linux-android x86_64-linux-android
           ./scripts/build-android.ps1

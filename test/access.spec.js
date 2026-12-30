@@ -42,6 +42,8 @@ test("Owner links a file, issues and revokes a scoped key", async ({
     await modal.getByText("Link files (1)").click();
     await modal.locator(".row select").selectOption(project);
     await click("Save");
+    // Wait for the server-backed form to replace the edited select before entering a grant.
+    await expect(modal.locator(".row select option[selected]")).toHaveAttribute("value", project);
     await expect(modal.locator(".row select")).toHaveValue(project);
     await page.setViewportSize({ width: 390, height: 820 });
     await modal.locator("[name=name]").fill("Claude");

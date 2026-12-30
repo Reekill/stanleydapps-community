@@ -1,14 +1,18 @@
 # StanleyDApps Community
 
-Свободная редакция для локального использования и своего сервера. Лицензия Apache-2.0. Версия 0.5.7 находится на тестировании. Клиент запускается с пустым рабочим пространством. Сначала добавьте сервис или загрузите демонстрационные данные. Внешние поставщики могут взимать плату.
+Свободная редакция для локального использования и своего сервера. Лицензия Apache-2.0. Версия 0.7.7 находится на тестировании. Клиент запускается с пустым рабочим пространством. Сначала добавьте сервис или загрузите демонстрационные данные. Внешние поставщики могут взимать плату.
 
 [English](README.md) · [Сборка приложений](docs/RELEASING.md) · [Безопасность](SECURITY.md)
 
-## Скачать 0.5.7
+## Скачать 0.7.7
 
-[**Android 8+ · APK**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/StanleyDApps-Community-0.5.7-Android.apk) · [**Windows x64 · MSI**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/StanleyDApps-Community-0.5.7-x64.msi) · [SHA-256](https://github.com/Reekill/stanleydapps-community/releases/download/v0.5.7/SHA256SUMS.txt)
+[**Android 8+ · APK**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.7.7/StanleyDApps-Community-0.7.7-Android.apk) · [**Windows x64 · MSI**](https://github.com/Reekill/stanleydapps-community/releases/download/v0.7.7/StanleyDApps-Community-0.7.7-x64.msi) · [SHA-256](https://github.com/Reekill/stanleydapps-community/releases/download/v0.7.7/SHA256SUMS.txt)
 
-Предварительная версия. APK подписан. Установщику Windows нужен Microsoft Edge WebView2 Runtime. У MSI нет подписи Authenticode, поэтому Windows может предупредить о неизвестном издателе. Перед установкой сверьте контрольную сумму. Обновление вручную. [Подробнее о выпуске](https://github.com/Reekill/stanleydapps-community/releases/tag/v0.5.7)
+Предварительная версия. APK подписан. Установщику Windows нужен Microsoft Edge WebView2 Runtime. У MSI нет подписи Authenticode, поэтому Windows может предупредить о неизвестном издателе. Перед установкой сверьте контрольную сумму. Если у вас версия ниже 0.5.8, один раз установите 0.7.7 вручную. Проверка обновлений запускается при открытии приложения и каждые шесть часов, пока оно активно. В настройках можно проверить вручную. Установка начинается после вашего подтверждения. [Подробнее о выпуске](https://github.com/Reekill/stanleydapps-community/releases/tag/v0.7.7)
+
+## Связь и уведомления
+
+Для почты и внутренних звонков можно развернуть [шлюз связи](communications/README.md). Внешние звонки и SMS требуют совместимого сервиса телефонии. На Android разрешите уведомления, включите фоновый приём и запуск после перезагрузки. После перезагрузки разблокируйте устройство. Время запуска службы зависит от системы. Подписки Web Push продлеваются автоматически, пока действует доступ.
 
 ## Мониторинг
 

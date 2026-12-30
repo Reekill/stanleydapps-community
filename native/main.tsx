@@ -1,3 +1,5 @@
+import { Communications } from "./Communications";
+import { Browse, Fold } from "./Browse";
 import {VpsCharts} from "./VpsCharts";
 import { Latency } from "./Latency";
 import {Updates,UpdateNotice} from "./Updates";
@@ -315,6 +317,10 @@ function Workspace() {
     last = useRef(new Map<string, string>()),
     ref = useRef(""),
     mode = useRef(0);
+  const projectName=(v:Service)=>projects?.find(p=>p.id===v.project)?.name||(ru()?"Без проекта":"Unassigned");
+  const byService=new Map(services.map(s=>[s.id,s]));
+  const hostGroups=new Map<string,Service[]>();
+  for(const v of services){if(!hostGroups.has(v.host))hostGroups.set(v.host,[]);hostGroups.get(v.host)!.push(v)}
   const selected = services.find((s) => s.id === id) || services[0];
   const demo = services.some((s) => s.demo);
   const active = services.filter((s) => !s.demo);
@@ -340,6 +346,7 @@ function Workspace() {
     close();
     expand(false);
     select("All");
+    findText("");chooseLife("all");
     show(p);
     window.scrollTo(0, 0);
   }
@@ -661,7 +668,7 @@ function Workspace() {
           <h2>{t("Recent activity")}</h2>
           <div className="events">
             {!history.length&&<p>{ru()?"История пока пуста":"No activity yet"}</p>}
-            {history.map((e) => (
+            <Browse<any> key={s.id} ru={ru()} rows={history} title={ru()?"Поиск по истории":"Search history"} search={e=>[e.status,e.kind,e.note].join(" ")} facets={[[ru()?"Событие":"Event",e=>e.kind==="check"?(good(e)?t("Healthy"):t("Attention")):e.kind==="work"?t("Work log"):t("Sequences")]]}>{rows=>rows.map((e) => (
               <div className="event" key={e.seq}>
                 <i className={e.note ? "manual" : good(e) ? "pass" : "fail"} />
                 <span>
@@ -669,7 +676,7 @@ function Workspace() {
                 </span>
                 <small>{stamp(e.at)}</small>
               </div>
-            ))}
+            ))}</Browse>
           </div>
         </section>
         <section className="panel">
@@ -818,7 +825,7 @@ function Workspace() {
   }
   const body = () => {
     if (page === "More")
-      return <Directory ru={ru()} custom={layout.order.some((k,i)=>defaults[i]!==k)}
+      return <Directory phone={!embedded} ru={ru()} custom={layout.order.some((k,i)=>defaults[i]!==k)}
        items={tabs.slice(4).map(k=>({key:k==="Sequences"?"checklists":k.toLowerCase(),label:t(k),icon:nav[k],run:()=>go(k)}))}/>;
     if(page==="Analytics")return <Analytics services={services}/>
     if((page==="Planner"||page==="Backups")&&remote)return <section className="panel"><p>{ru()?"Перейдите в локальный режим для работы с данными устройства.":"Switch to local mode to manage device data."}</p><button onClick={()=>go("Settings")}>{t("Settings")}</button></section>
@@ -960,7 +967,7 @@ function Workspace() {
             </button>
           </section>
           {!embedded&&<section className="panel">
-            <h2>Community 0.6.0</h2>
+            <h2>Community 0.7.7</h2>
             <p>
               {" "}
               {t(
@@ -1035,7 +1042,7 @@ function Workspace() {
               <code>plugins/stanleydapps-community/{t("README.md")}</code>
             </details>
             {(!mobile || remote) &&
-              services.map((s) => (
+              <Browse rows={services} ru={ru()} title={ru()?"Сервис или VPS":"Service or host"} search={s=>s.name+" "+s.host} facets={[["VPS",s=>s.host],[ru()?"Ключ":"Key",s=>(s.expires||0)>Date.now()?(ru()?"Активен":"Active"):(ru()?"Не выдан":"No key")]]}>{rows=>rows.map((s) => (
                 <div className="row" key={s.id}>
                   <div className="grow">
                     {s.name}
@@ -1055,7 +1062,7 @@ function Workspace() {
                     </button>
                   )}
                 </div>
-              ))}
+              ))}</Browse>}
           </section>
         </>
       );
@@ -1063,7 +1070,7 @@ function Workspace() {
     if (!services.length && page !== "VPS") return empty;
     if (page === "Reports") return <Reports services={services} first={id} />;
     if (page === "Sequences"){
-      const matches=runs.filter(r=>(lifetime==="all" || (lifetime==="temporary")===!!r.expiresAt) && r.name.toLowerCase().includes(searchText.trim().toLowerCase()));
+      const matches=runs.filter(r=>(lifetime==="all" || (lifetime==="temporary")===!!r.expiresAt) && [r.name,byService.get(r.service)?.name,byService.get(r.service)?.host,...r.steps].join(" ").toLowerCase().includes(searchText.trim().toLowerCase()));
       return (
         <>
           <section className="panel">
@@ -1111,7 +1118,11 @@ function Workspace() {
             </option>
           </select>
           </div>
-          {matches.map(sequence)}
+          <Browse<Run> key="runs" rows={matches} title={t("Sequences")} scope={searchText+lifetime} ru={ru()} label={r=>r.name}
+          facets={[[ru()?"Состояние":"State",r=>r.step<0?(ru()?"Готовы":"Ready"):r.step===r.steps.length?(ru()?"Проверка":"Verify"):(ru()?"В работе":"Running")],
+          [t("Service"),r=>byService.get(r.service)?.name||"—"],["VPS",r=>byService.get(r.service)?.host||"—"]]}>
+          {rows=>runs.length<3?rows.map(sequence):<div className="br-stack">{rows.map(r=><Fold key={r.id} summary={<><ClipboardList/><span>{r.name}<small>{byService.get(r.service)?.name} · {byService.get(r.service)?.host}{r.expiresAt?(ru()?" · Временный":" · Temporary"):""}</small></span><b className="br-focus">{r.step<0?(ru()?"Шагов: ":"Steps: ")+r.steps.length:Math.min(r.step+1,r.steps.length)+" / "+r.steps.length}</b></>}>{sequence(r)}</Fold>)}</div>}
+          </Browse>
           {!matches.length && <section className="panel no-results">
            <p>{runs.length?(ru()?"По этим условиям ничего не найдено":"No matching sequences"):(ru()?"Сценариев пока нет":"No sequences yet")}</p>
            {(searchText || lifetime!=="all")&&<button onClick={()=>{findText("");chooseLife("all")}}>{ru()?"Сбросить фильтры":"Clear filters"}</button>}
@@ -1145,10 +1156,11 @@ function Workspace() {
           </section>
           {services.length>0&&charts}
           {!services.length && empty}
-          {[...new Set(services.map((s) => s.host))].map((host) => {
-            const group = services.filter((s) => s.host === host),
-              x = group.find((s) => s.metrics);
-            return (
+          <Browse key="vps" rows={[...hostGroups]} ru={ru()} title={ru()?"Сервер или сервис":"Host or service"} label={([host])=>host} search={([host,group])=>[host,...group.map(s=>s.name)].join(" ")}
+          facets={[[ru()?"Состояние":"State",([_,group])=>group.some(s=>attention.includes(s))?t("Attention"):group.every(s=>s.paused)?t("Paused"):t("Healthy")],[ru()?"Метрики":"Metrics",([_,group])=>group.some(s=>s.metrics)?(ru()?"С метриками":"With metrics"):(ru()?"Без метрик":"No metrics")]]}>
+          {subset=><div className={hostGroups.size>2?"br-stack":""}>{subset.map(([host,group]) => {
+            const x=group.find(s=>s.metrics);
+            const body= (
               <section key={host} className="panel">
                 <h2>
                   <Server />
@@ -1176,16 +1188,18 @@ function Workspace() {
                 {projects && (
                   <HostActions group={group} action={action} busy={busy} />
                 )}
-                {group.map((s) => (
+                <Browse key={host} size={8} rows={group} ru={ru()} title={ru()?"Искать на сервере":"Find on host"} search={s=>s.name} facets={[[t("Projects"),projectName]]}>{items=>items.map((s) => (
                   <button className="row" key={s.id} onClick={() => view(s)}>
                     <span className="grow">{s.name}</span>
                     {status(s)}
                     <ChevronRight />
                   </button>
-                ))}
+                ))}</Browse>
               </section>
             );
-          })}
+            const issues=group.filter(s=>attention.includes(s)).length;
+            return hostGroups.size<=2?body:<Fold key={host} summary={<><Server/><span>{host}<small>{group.length} {ru()?"серв.":"services"} · {issues?issues+" "+t("Attention"):group.every(s=>s.paused)?t("Paused"):t("Healthy")}</small></span>{x?.metrics&&<b className="br-focus">RAM {x.metrics.memory}%</b>}</>}>{body}</Fold>
+          })}</div>}</Browse>
         </>
       );
     if (details && selected) return openDetails(selected);
@@ -1256,8 +1270,10 @@ function Workspace() {
           </div>
           <small>{t("Last 60 checks")}</small>
         </div>
-        <Latency services={filtered} />
-        <div className="cards">{filtered.map(panel)}</div>
+        <Browse<Service> key="overview" title={ru()?"Сервис, проект или VPS":"Service, project or VPS"} ru={ru()} rows={filtered} scope={filter} size={6}
+        search={s=>[s.name,s.host,projectName(s)].join(" ")} label={s=>s.name}
+        facets={[[t("Projects"),projectName],["VPS",s=>s.host],[ru()?"Статус":"Status",s=>t(s.state)]]}>
+        {rows=><><Latency services={rows} /><div className="cards">{rows.map(panel)}</div></>}</Browse>
         {!filtered.length && <p>{t("No matching services.")}</p>}</>}
       </>
     );
@@ -1288,6 +1304,7 @@ function Workspace() {
             StanleyDApps<small>{embedded?(ru()?"На устройстве":"On device"):"Community"}</small>
           </strong>
           <Languages />
+          {!embedded&&<Communications ru={ru()}/>}
           {embedded ? (
             <button
               onClick={returnToAccount}

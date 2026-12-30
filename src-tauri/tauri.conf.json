@@ -1,7 +1,7 @@
 {
   "productName": "StanleyDApps Community",
   "identifier": "com.stanleydapps.community",
-  "version": "0.6.0",
+  "version": "0.7.7",
   "build": {
     "frontendDist": "../dist",
     "beforeBuildCommand": "npm run native:build"
@@ -17,7 +17,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
     }
   },
   "plugins": { "updater": { "pubkey": "", "endpoints": [] } },

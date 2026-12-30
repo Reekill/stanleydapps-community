@@ -1,0 +1,1706 @@
+button.cm-launch,
+.brand button.cm-launch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+  color: var(--blue);
+  border: 1px solid color-mix(in srgb, var(--blue) 24%, transparent);
+  border-radius: 13px;
+}
+.brand button.cm-launch {
+  margin-left: auto;
+  margin-right: 8px;
+}
+button.cm-launch b {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  background: var(--blue);
+  color: #051924;
+  font-size: 11px;
+  min-width: 17px;
+  border-radius: 10px;
+  padding: 2px;
+}
+button.cm-launch.talking {
+  background: var(--blue);
+  color: #071724;
+}
+@media (max-width: 410px) {
+  .workspace-shell .mast:has(.cm-launch) {
+    gap: 5px;
+  }
+  .workspace-shell .mast:has(.cm-launch) img {
+    width: 30px;
+    height: 30px;
+  }
+  .workspace-shell .mast:has(.cm-launch) strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .workspace-shell .mast:has(.cm-launch) img {
+    display: none;
+  }
+}
+
+/* Communication window. Shared semantics, product-specific accent. */
+dialog.cm {
+  --accent: var(--blue, #70b6ff);
+  --bg: color-mix(in srgb, var(--accent) 3%, #09131e);
+  --pane: color-mix(in srgb, var(--accent) 5%, #0c1723);
+  --lift: color-mix(in srgb, var(--accent) 9%, #0f1c2b);
+  --ink: #f0f6ff;
+  --dim: #a2b5c6;
+  --edge: #8ab2d527;
+  --active: color-mix(in srgb, var(--accent) 13%, transparent);
+  --green: #51e3a5;
+  --red: #ff7583;
+  --pad: 22px;
+  --font: "Segoe UI", Roboto, system-ui, sans-serif;
+  padding: 0;
+  width: min(1180px, 96vw);
+  height: min(850px, 93dvh);
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 23px;
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: dark;
+  box-shadow: 0 28px 105px #010713b0;
+  font: 15px/1.45 var(--font);
+  text-align: left;
+  letter-spacing: normal;
+  isolation: isolate;
+}
+dialog.cm::backdrop {
+  background: #020915bc;
+  backdrop-filter: blur(6px);
+}
+body:has(dialog.cm[open]) {
+  overflow: hidden;
+}
+.cm * {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cm [hidden] {
+  display: none !important;
+}
+.cm
+  :is(
+    header,
+    nav,
+    section,
+    article,
+    aside,
+    form,
+    fieldset,
+    label,
+    h2,
+    h3,
+    p,
+    strong,
+    small,
+    time
+  ) {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  position: static;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: inherit;
+  max-width: none;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: inherit;
+  backdrop-filter: none;
+}
+.cm :is(section, form, aside, article) {
+  display: block;
+}
+.cm h2 {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+.cm h3,
+.cm strong {
+  font-weight: 600;
+}
+.cm small,
+.cm time {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cm svg,
+button.cm-launch svg {
+  height: 20px;
+  width: 20px;
+  flex: none;
+  stroke-width: 1.85;
+}
+.cm :is(button, input, select, textarea),
+.cm label.cm-attach {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 14px;
+  margin: 0;
+  font: 550 14px/1.35 var(--font);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  background: var(--lift);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: none;
+  white-space: normal;
+  cursor: pointer;
+  transform: none;
+  text-align: center;
+}
+.cm :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  cursor: text;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+  background: var(--bg);
+  border-color: var(--edge);
+  padding: 10px 12px;
+}
+.cm input::placeholder,
+.cm textarea::placeholder {
+  color: #91a7bb;
+  opacity: 1;
+}
+.cm select {
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-color: var(--lift);
+  font-size: 14px;
+}
+.cm option {
+  color: var(--ink);
+  background: #122234;
+}
+.cm textarea {
+  resize: vertical;
+}
+.cm button {
+  flex-shrink: 0;
+}
+.cm button.cm-plain {
+  background: none;
+  padding: 8px;
+  min-width: 42px;
+  color: var(--dim);
+}
+.cm button.cm-main {
+  color: #061722;
+  background: var(--accent);
+  border-color: transparent;
+  font-weight: 650;
+}
+.cm button:disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+.cm :is(button, input, textarea, select):focus-visible,
+.cm-attach:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.cm .cm-shell,
+.cm .cm-track {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  height: 100%;
+}
+.cm .cm-body,
+.cm .cm-work,
+.cm .cm-scroll {
+  min-height: 0;
+  flex: 1;
+}
+.cm .cm-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #6489a455 transparent;
+}
+.cm .cm-grow {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+.cm .cm-grow > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cm .cm-row,
+.cm .cm-head,
+.cm .cm-brand,
+.cm .cm-bar,
+.cm .cm-line,
+.cm .cm-chat-head,
+.cm .cm-tools,
+.cm .cm-sender,
+.cm .cm-reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.cm .cm-head {
+  background: var(--pane);
+  padding: 10px var(--pad);
+  border-bottom: 1px solid var(--edge);
+  gap: 18px;
+  z-index: 6;
+}
+.cm .cm-brand {
+  font-size: 17px;
+  font-weight: 600;
+  gap: 9px;
+}
+.cm .cm-brand svg {
+  color: var(--accent);
+  width: 23px;
+  height: 23px;
+}
+.cm .cm-head .cm-icon {
+  margin-left: auto;
+  background: #899eba14;
+  min-height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+}
+.cm .cm-head small {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.cm .cm-head small + .cm-icon {
+  margin-left: 0;
+}
+.cm .cm-head small:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.cm .cm-head .cm-off:before {
+  background: var(--red);
+}
+.cm .cm-tabs {
+  display: flex;
+  gap: 5px;
+  margin: 0 auto;
+  align-self: stretch;
+}
+.cm .cm-tabs button {
+  background: none;
+  color: var(--dim);
+  gap: 9px;
+  position: relative;
+  padding: 10px 16px;
+}
+.cm .cm-tabs button[aria-pressed="true"],
+.cm .cm-folders button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--accent);
+}
+.cm .cm-tabs button span {
+  display: inline-flex;
+  position: relative;
+}
+.cm .cm-tabs b {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  min-width: 16px;
+  line-height: 16px;
+  font: 700 10px/16px var(--font);
+  border-radius: 12px;
+  background: var(--accent);
+  color: #082337;
+  padding: 0 3px;
+}
+.cm button.cm-status {
+  position: absolute;
+  z-index: 8;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  border: 1px solid var(--edge);
+  background: var(--lift);
+  box-shadow: 0 8px 25px #0005;
+  text-align: left;
+}
+.cm .cm-pulse {
+  height: 2px;
+  flex: none;
+  display: flex;
+}
+.cm progress {
+  display: block;
+  accent-color: var(--accent);
+  width: 100%;
+  height: 2px;
+}
+.cm .cm-blank,
+.cm .cm-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.cm .cm-blank {
+  gap: 9px;
+  max-width: 360px;
+  margin: auto;
+  padding: clamp(25px, 7vh, 90px) 20px;
+}
+.cm .cm-blank > span {
+  color: var(--accent);
+  background: var(--active);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 8px;
+}
+.cm .cm-blank svg {
+  width: 30px;
+  height: 30px;
+}
+.cm .cm-blank strong {
+  font-size: 18px;
+}
+.cm .cm-blank p,
+.cm p.cm-explain,
+.cm p.cm-limit {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.cm p.cm-explain,
+.cm p.cm-limit {
+  padding: 12px var(--pad);
+  text-align: center;
+}
+.cm p.cm-explain[role="alert"] {
+  color: var(--red);
+}
+.cm .cm-avatar,
+.cm .cm-device {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 13%, var(--bg));
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.cm .cm-avatar svg {
+  width: 22px;
+  height: 22px;
+}
+.cm .cm-device {
+  color: var(--accent);
+}
+.cm .cm-find {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.cm .cm-find svg {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+  pointer-events: none;
+}
+.cm .cm-find input {
+  background: #829fc114;
+  border-color: transparent;
+  padding-left: 42px;
+  font-size: 15px;
+}
+.cm .cm-inset {
+  padding: 0 var(--pad) 13px;
+}
+.cm .cm-line,
+.cm .cm-bar,
+.cm .cm-chat-head {
+  padding: 18px var(--pad) 14px;
+}
+.cm .cm-line {
+  border-bottom: 1px solid var(--edge);
+}
+.cm .cm-line label {
+  max-width: 44%;
+}
+.cm .cm-line select {
+  width: 100%;
+  min-width: 112px;
+}
+.cm .cm-line small {
+  font-size: 14px;
+}
+.cm .cm-settings {
+  padding: var(--pad);
+}
+.cm form.cm-connect,
+.cm .cm-profile,
+.cm .cm-wake,
+.cm .cm-stack,
+.cm fieldset,
+.cm label {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+.cm form.cm-connect,
+.cm .cm-profile {
+  margin: 2vh auto;
+  max-width: 445px;
+  gap: 18px;
+}
+.cm .cm-settings p,
+.cm label {
+  color: #bdcfde;
+  font-size: 14px;
+  gap: 7px;
+}
+.cm .cm-settings h2 {
+  text-align: left;
+}
+.cm .cm-check,
+.cm label.cm-check,
+.cm label.cm-attach {
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+.cm input[type="checkbox"] {
+  height: 19px;
+  width: 19px;
+  min-height: 19px;
+  flex: none;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.cm .cm-mark,
+.cm .cm-wake strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+}
+.cm .cm-mark svg {
+  height: 26px;
+  width: 26px;
+}
+.cm .cm-wake {
+  padding: 16px 0;
+  border-block: 1px solid var(--edge);
+}
+.cm .cm-scroll > .cm-row {
+  justify-content: center;
+  padding: 12px;
+}
+
+.cm .cm-mail,
+.cm .cm-phone,
+.cm .cm-sms {
+  display: grid;
+  grid-template-columns: 210px minmax(320px, 34%) 1fr;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  grid-template-rows: minmax(0, 1fr);
+}
+.cm .cm-folders,
+.cm .cm-inbox,
+.cm .cm-conversations,
+.cm .cm-pad-wrap {
+  border-right: 1px solid var(--edge);
+  background: var(--pane);
+}
+.cm .cm-folders {
+  padding: 0 14px 18px;
+  background: var(--bg);
+}
+.cm .cm-folders .cm-bar {
+  padding: 24px 10px;
+}
+.cm .cm-folders label {
+  margin: 23px 0 14px;
+}
+.cm .cm-folders button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  background: none;
+  color: #c2d3e1;
+  text-align: left;
+  padding: 11px 12px;
+  margin: 2px 0;
+}
+.cm .cm-folders b {
+  margin-left: auto;
+  font-size: 13px;
+}
+.cm .cm-folders .cm-new {
+  background: var(--accent);
+  color: #081522;
+  justify-content: center;
+}
+.cm .cm-folder-toggle,
+.cm .cm-quick,
+.cm .cm-scrim,
+.cm .cm-folders .cm-back {
+  display: none;
+}
+.cm button.cm-envelope,
+.cm button.cm-thread,
+.cm button.cm-person,
+.cm .cm-log,
+.cm button.cm-file {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  position: relative;
+  text-align: left;
+  min-height: 74px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 14px var(--pad);
+  font-size: 15px;
+  font-weight: 400;
+}
+.cm button.cm-envelope {
+  min-height: 98px;
+  gap: 12px;
+}
+.cm button.cm-envelope[aria-pressed="true"],
+.cm button.cm-thread[aria-pressed="true"] {
+  background: var(--active);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.cm button.cm-envelope .cm-avatar {
+  align-self: flex-start;
+  margin-top: 3px;
+}
+.cm button.cm-envelope strong {
+  font-weight: 550;
+}
+.cm button.cm-envelope .cm-grow > span {
+  color: #d5dfeb;
+  font-size: 14px;
+}
+.cm button.cm-envelope.unread :is(strong, .cm-grow > span) {
+  font-weight: 700;
+  color: var(--ink);
+}
+.cm .cm-markers {
+  align-self: flex-start;
+  display: grid;
+  gap: 11px;
+  text-align: right;
+}
+.cm .cm-markers span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.cm .cm-markers svg {
+  width: 14px;
+  height: 14px;
+  color: var(--dim);
+}
+.cm .cm-markers svg[fill="currentColor"],
+.cm .cm-tools [aria-pressed="true"] {
+  color: #ffcf73;
+}
+.cm .cm-markers i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.cm .cm-envelope.unread time {
+  color: var(--accent);
+}
+.cm .cm-envelope small {
+  font-size: 14px;
+}
+.cm time {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.cm .cm-tools {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--edge);
+  gap: 3px;
+}
+.cm .cm-reading {
+  padding: 24px clamp(18px, 2.2vw, 39px);
+}
+.cm .cm-reading h2 {
+  margin-bottom: 24px;
+  font-size: clamp(22px, 2vw, 29px);
+}
+.cm .cm-sender {
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 13px;
+}
+.cm .cm-sender small {
+  margin-top: 3px;
+}
+.cm .cm-letter {
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #e2ebf7;
+  margin: 18px 0 24px;
+  user-select: text;
+}
+.cm .cm-reading h3 {
+  margin: 24px 0 8px;
+}
+.cm button.cm-file {
+  min-height: 52px;
+  padding: 12px 0;
+}
+.cm .cm-file svg,
+.cm .cm-person > svg {
+  color: var(--accent);
+}
+.cm .cm-reader-actions {
+  border-top: 1px solid var(--edge);
+  padding: 14px var(--pad);
+}
+.cm .cm-reader-actions button {
+  flex: 1;
+}
+.cm form.cm-editor {
+  height: 100%;
+  max-width: 790px;
+  margin: auto;
+  padding: 0 var(--pad);
+}
+.cm .cm-editor > .cm-row,
+.cm .cm-send-actions {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--bg);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.cm .cm-editor fieldset {
+  flex: 1;
+  min-inline-size: 0;
+}
+.cm .cm-editor label:not(.cm-attach) {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: center;
+}
+.cm .cm-editor textarea {
+  flex: 1;
+  min-height: 155px;
+  background: var(--pane);
+  padding: 16px;
+  line-height: 1.6;
+}
+.cm .cm-send-actions {
+  top: auto;
+  bottom: 0;
+  border-top: 1px solid var(--edge);
+  border-bottom: 0;
+  justify-content: flex-end;
+}
+.cm .cm-attach {
+  position: relative;
+  align-self: flex-start;
+  overflow: hidden;
+}
+.cm .cm-attach input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.cm .cm-phone {
+  grid-template-columns: minmax(325px, 42%) 1fr;
+  flex: 1;
+}
+.cm .cm-segment,
+.cm .cm-filters {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 14px var(--pad);
+  padding: 4px;
+  border-radius: 14px;
+  background: #8da9c012;
+}
+.cm .cm-segment button,
+.cm .cm-filters button {
+  flex: 1;
+  color: var(--dim);
+  background: none;
+  padding: 8px 5px;
+  min-height: 38px;
+  border-radius: 10px;
+}
+.cm .cm-segment button[aria-pressed="true"] {
+  background: var(--lift);
+  color: var(--accent);
+  box-shadow: 0 2px 5px #01051044;
+}
+.cm .cm-filters {
+  margin: 0 0 10px;
+  padding: 0;
+  gap: 6px;
+  background: none;
+}
+.cm .cm-filters button {
+  font-size: 13px;
+  flex: 0 1 auto;
+  border-radius: 25px;
+  padding: 7px 14px;
+}
+.cm .cm-filters button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--accent);
+}
+.cm .cm-history,
+.cm .cm-people,
+.cm .cm-devices {
+  padding: 0 var(--pad) 20px;
+}
+.cm .cm-history .cm-devices {
+  padding-inline: 0;
+}
+.cm .cm-phone h3 {
+  margin: 10px 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+.cm button.cm-person,
+.cm .cm-log {
+  padding: 10px 0;
+  min-height: 68px;
+}
+.cm .cm-log > svg {
+  color: var(--green);
+}
+.cm .cm-log.missed > svg,
+.cm .missed strong {
+  color: var(--red);
+}
+.cm .cm-history audio {
+  width: 100%;
+  height: 44px;
+  margin-block: 5px;
+}
+.cm .cm-pad {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px var(--pad);
+  max-width: 360px;
+  margin: auto;
+}
+.cm .cm-readout {
+  text-align: center;
+  width: 100%;
+}
+.cm .cm-readout input {
+  padding: 7px 0;
+  text-align: center;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  line-height: 1.2;
+  font-size: clamp(23px, 2.15vw, 30px);
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  border: 0;
+}
+.cm .cm-readout input::placeholder {
+  font-size: 21px;
+}
+.cm .cm-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: clamp(8px, 1.35vh, 14px) 14px;
+  width: 100%;
+}
+.cm .cm-keys button {
+  width: clamp(60px, 8.4vh, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 28px;
+  font-weight: 450;
+  padding: 0;
+  gap: 0;
+  flex-direction: column;
+  line-height: 1.14;
+  background: #abc8f01a;
+}
+.cm .cm-keys button small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+}
+.cm .cm-keys button small:empty {
+  display: none;
+}
+.cm .cm-keys button:is(:nth-child(10), :last-child) {
+  color: var(--accent);
+  background: transparent;
+}
+.cm .cm-keys button:last-child svg {
+  width: 24px;
+  height: 24px;
+}
+.cm .cm-pad-actions {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.cm button.cm-dial {
+  width: 92%;
+  border-radius: 40px;
+  min-height: 52px;
+  gap: 10px;
+  background: var(--green);
+  color: #06251e;
+  font-size: 16px;
+  font-weight: 650;
+}
+.cm button.cm-clear {
+  background: none;
+  color: var(--dim);
+  min-height: 37px;
+}
+.cm .cm-sms {
+  grid-template-columns: minmax(316px, 34%) 1fr;
+  flex: 1;
+}
+.cm .cm-conversations .cm-inset {
+  padding-top: 15px;
+}
+.cm .cm-thread .cm-grow span {
+  font-size: 14px;
+  color: var(--dim);
+}
+.cm .cm-chat-head {
+  padding-block: 12px;
+  gap: 11px;
+  border-bottom: 1px solid var(--edge);
+}
+.cm .cm-chat-head .cm-avatar {
+  width: 38px;
+  height: 38px;
+}
+.cm .cm-bubbles {
+  padding: 14px var(--pad) 18px;
+  display: block;
+}
+.cm .cm-bubble-row h3 {
+  font-size: 13px;
+  text-align: center;
+  margin: 12px 0 16px;
+  color: var(--dim);
+  font-weight: 500;
+}
+.cm .cm-bubble {
+  max-width: min(81%, 520px);
+  width: fit-content;
+  margin: 0 auto 10px 0;
+  padding: 10px 14px 8px;
+  border-radius: 19px 19px 19px 5px;
+  background: var(--lift);
+  user-select: text;
+}
+.cm .cm-bubble.out {
+  background: color-mix(in srgb, var(--accent) 26%, var(--bg));
+  border-radius: 19px 19px 5px 19px;
+  margin-left: auto;
+  margin-right: 0;
+}
+.cm .cm-bubble p {
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+.cm .cm-bubble small {
+  font-size: 11px;
+  color: #bfcede;
+  text-align: right;
+  margin-top: 4px;
+}
+.cm button.cm-more {
+  display: flex;
+  margin: 12px auto;
+  color: var(--accent);
+  background: none;
+}
+.cm form.cm-reply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 12px var(--pad);
+  flex: none;
+  border-top: 1px solid var(--edge);
+}
+.cm .cm-reply textarea {
+  border-radius: 22px;
+  flex: 1;
+  background: var(--pane);
+  padding: 10px 16px;
+  resize: none;
+  max-height: 118px;
+}
+.cm .cm-reply button {
+  border-radius: 50%;
+  width: 44px;
+  padding: 0;
+}
+.cm .cm-reply small {
+  width: 100%;
+  text-align: right;
+}
+
+.cm .cm-call {
+  background:
+    radial-gradient(ellipse at 50% 38%, var(--active), transparent 68%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  gap: 20px;
+  padding: 30px var(--pad);
+  text-align: center;
+}
+.cm .cm-call-id {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+.cm .cm-call-kind {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: 15px;
+}
+.cm .cm-call-id h2 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+}
+.cm .cm-call-id p {
+  font-size: 16px;
+  color: var(--dim);
+}
+.cm .cm-call-id time {
+  font-size: 22px;
+  color: var(--accent);
+}
+.cm .cm-avatar.big {
+  width: clamp(90px, 16dvh, 148px);
+  height: clamp(90px, 16dvh, 148px);
+  margin: 22px 0;
+  font-size: 46px;
+  box-shadow:
+    0 0 0 10px #9ac5ff09,
+    0 0 0 23px #9ac5ff05;
+}
+.cm .cm-avatar.big svg {
+  height: 51%;
+  width: 51%;
+}
+.cm .cm-call-controls {
+  display: flex;
+  gap: clamp(28px, 9vw, 105px);
+}
+.cm .cm-call-controls button {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cm .cm-call-controls span {
+  width: 72px;
+  height: 72px;
+  background: var(--lift);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+}
+.cm .cm-call-controls svg {
+  width: 29px;
+  height: 29px;
+}
+.cm .cm-call-controls .cm-hang span {
+  background: #e1495b;
+  color: white;
+}
+.cm .cm-call-controls .cm-main span {
+  color: #04291e;
+  background: var(--green);
+}
+.cm .cm-call-controls button[aria-pressed="true"] span {
+  background: var(--ink);
+  color: var(--bg);
+}
+.cm .on-call .cm-tabs {
+  display: none;
+}
+@media (hover: hover) {
+  .cm :is(button:not(:disabled), .cm-attach):hover {
+    filter: brightness(1.15);
+  }
+  .cm
+    :is(
+      .cm-plain,
+      .cm-person,
+      .cm-envelope,
+      .cm-thread,
+      .cm-tabs button,
+      .cm-folders button,
+      .cm-keys button
+    ):not(:disabled):hover {
+    background: var(--active);
+    color: var(--accent);
+  }
+}
+.cm button:not(:disabled):active {
+  filter: brightness(0.8);
+}
+@media (max-width: 1040px) {
+  dialog.cm {
+    --pad: 16px;
+  }
+  .cm .cm-tabs button {
+    padding-inline: 11px;
+  }
+  .cm .cm-mail {
+    grid-template-columns: minmax(320px, 41%) 1fr;
+  }
+  .cm .cm-folders {
+    display: none;
+  }
+  .cm .cm-folders .cm-back,
+  .cm .cm-folder-toggle,
+  .cm .cm-quick {
+    display: inline-flex;
+  }
+  .cm .cm-folders .cm-back {
+    width: 44px;
+    margin-left: auto;
+  }
+  .cm .cm-folders .cm-bar {
+    padding: 8px;
+  }
+  .cm .folders-open .cm-folders {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(320px, 87%);
+    background: var(--pane);
+    z-index: 3;
+    box-shadow: 13px 0 36px #02061444;
+  }
+  .cm button.cm-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    border-radius: 0;
+    background: #030910a3;
+  }
+  .cm .cm-quick {
+    font-size: 13px;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .cm .cm-bar {
+    gap: 4px;
+  }
+  .cm .cm-bar h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 880px) {
+  .cm .cm-head {
+    gap: 9px;
+  }
+  .cm .cm-tabs button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .cm .cm-tabs button span {
+    margin-right: 2px;
+  }
+  .cm .cm-brand > svg {
+    display: none;
+  }
+}
+@media (max-width: 799px) {
+  dialog.cm {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    --pad: 16px;
+    padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
+      env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+  }
+  .cm .cm-head {
+    padding: 7px var(--pad);
+    gap: 12px;
+  }
+  .cm .cm-brand > svg {
+    display: block;
+  }
+  .cm .cm-head small {
+    font-size: 12px;
+  }
+  .cm .cm-shell.linked:not(.on-call) {
+    padding-bottom: 65px;
+  }
+  .cm .cm-tabs {
+    position: absolute;
+    bottom: env(safe-area-inset-bottom, 0);
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--edge);
+    height: 65px;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 6px;
+    background: var(--pane);
+    gap: 0;
+  }
+  .cm .cm-tabs button {
+    height: 100%;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 0;
+    font-size: 12px;
+    padding: 5px 0 6px;
+  }
+  .cm .cm-tabs button[aria-pressed="true"] {
+    background: none;
+    color: var(--accent);
+  }
+  .cm .cm-tabs button[aria-pressed="true"]:before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 36px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 0 0 6px 6px;
+  }
+  .cm .cm-tabs svg {
+    width: 22px;
+    height: 22px;
+  }
+  .cm .cm-mail,
+  .cm .cm-sms,
+  .cm .cm-phone {
+    grid-template-columns: 1fr;
+  }
+  .cm .cm-placeholder,
+  .cm .has-detail .cm-inbox,
+  .cm .has-detail .cm-conversations,
+  .cm .cm-thread-open .cm-line {
+    display: none;
+  }
+  .cm .cm-inbox,
+  .cm .cm-conversations,
+  .cm .cm-pad-wrap {
+    border: 0;
+    background: none;
+  }
+  .cm .cm-bar,
+  .cm .cm-line {
+    gap: 6px;
+    padding: 11px var(--pad);
+  }
+  .cm .cm-bar h2,
+  .cm .cm-line h2 {
+    font-size: 22px;
+  }
+  .cm .cm-tools {
+    padding: 6px 10px;
+  }
+  .cm .cm-chat-head {
+    padding: 9px var(--pad);
+    gap: 8px;
+  }
+  .cm .cm-chat-head .cm-back,
+  .cm .cm-bar .cm-folder-toggle {
+    margin-left: -9px;
+  }
+  .cm .cm-reader-actions button,
+  .cm .cm-send-actions button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  .cm .cm-send-actions {
+    justify-content: space-between;
+  }
+  .cm .cm-send-actions button {
+    flex: 1;
+  }
+  .cm .cm-keys button {
+    width: clamp(55px, 8.2dvh, 76px);
+  }
+  .cm .cm-keys {
+    gap: clamp(7px, 1.25dvh, 13px) 12px;
+  }
+  .cm .cm-pad {
+    gap: 13px;
+    padding-block: 6px 16px;
+    max-width: 342px;
+  }
+  .cm .cm-segment {
+    margin-block: 10px;
+  }
+  .cm .cm-line label {
+    max-width: 40%;
+  }
+  .cm .cm-line select {
+    min-width: 85px;
+    padding-inline: 9px;
+  }
+  .cm .cm-call {
+    justify-content: safe space-evenly;
+  }
+  .cm button.cm-status {
+    top: 57px;
+  }
+}
+@media (max-width: 380px) {
+  dialog.cm {
+    --pad: 12px;
+  }
+  .cm .cm-bar h2,
+  .cm .cm-line h2 {
+    font-size: 18px;
+  }
+  .cm .cm-bar .cm-quick {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .cm .cm-bar svg {
+    width: 17px;
+  }
+  .cm .cm-bar {
+    gap: 1px;
+  }
+  .cm .cm-head small {
+    font-size: 11px;
+  }
+  .cm .cm-tabs button {
+    font-size: 11px;
+  }
+  .cm .cm-filters button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .cm .cm-chat-head .cm-avatar {
+    display: none;
+  }
+  .cm .cm-reader-actions button,
+  .cm .cm-send-actions button {
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .cm .cm-envelope .cm-avatar,
+  .cm .cm-thread .cm-avatar {
+    height: 37px;
+    width: 37px;
+  }
+  .cm .cm-tools {
+    gap: 1px;
+    padding-inline: 6px;
+  }
+  .cm .cm-tools button {
+    min-width: 38px;
+  }
+  .cm .cm-line small {
+    font-size: 12px;
+  }
+}
+@media (max-height: 550px) {
+  .cm .cm-call {
+    justify-content: flex-start;
+    padding-top: 15px;
+  }
+  .cm .cm-call .cm-avatar {
+    display: none;
+  }
+  .cm .cm-call-controls span {
+    width: 54px;
+    height: 54px;
+  }
+  .cm .cm-head {
+    padding-block: 4px;
+  }
+  .cm .cm-chat-head {
+    padding-block: 3px;
+  }
+  .cm .cm-reply {
+    padding-block: 5px;
+  }
+}
+
+.cm-launch .cm-label {
+  display: none;
+}
+@media (min-width: 1100px) {
+  button.cm-launch,
+  .brand button.cm-launch {
+    width: auto;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  button.cm-launch .cm-label {
+    display: inline;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+.cm .cm-call {
+  width: 100%;
+}
+.cm .cm-inbox {
+  container-type: inline-size;
+}
+.cm .cm-inbox .cm-grow h2 {
+  white-space: normal;
+  font-size: clamp(16px, 5.6cqi, 21px);
+  overflow-wrap: anywhere;
+}
+@container (max-width:365px) {
+  .cm .cm-bar .cm-quick span {
+    display: none;
+  }
+  .cm .cm-bar button.cm-quick {
+    width: 42px;
+    padding: 0;
+  }
+}
+
+.cm .cm-pad-wrap {
+  container: pad / size;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+}
+.cm .cm-pad {
+  width: 100%;
+  height: 100%;
+  max-height: 624px;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(4px, 2cqh, 14px);
+  padding-block: clamp(3px, 2cqh, 16px);
+}
+.cm .cm-readout {
+  min-width: 0;
+}
+.cm .cm-readout small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.cm .cm-keys {
+  height: 100%;
+  min-height: 0;
+  gap: clamp(3px, 1.8cqh, 13px) 12px;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+.cm .cm-keys button {
+  width: auto;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  max-height: 76px;
+  max-width: 100%;
+  font-size: clamp(20px, 5cqh, 30px);
+}
+.cm .cm-pad-actions {
+  align-self: end;
+}
+@container pad (max-height:485px) {
+  .cm .cm-readout input {
+    padding-block: 2px;
+    min-height: 33px;
+    font-size: 21px;
+  }
+  .cm button.cm-clear {
+    min-height: 29px;
+    padding: 1px;
+  }
+  .cm button.cm-dial {
+    min-height: 44px;
+  }
+  .cm .cm-keys button small {
+    font-size: 9px;
+  }
+}
+@container pad (max-height:370px) {
+  .cm .cm-keys button small {
+    display: none;
+  }
+  .cm .cm-pad {
+    gap: 4px;
+    padding-block: 4px;
+  }
+  .cm .cm-pad-actions {
+    grid-template-columns: 1fr auto;
+  }
+  .cm .cm-readout small {
+    font-size: 12px;
+  }
+  .cm button.cm-dial {
+    min-height: 39px;
+  }
+  .cm button.cm-clear {
+    padding: 4px;
+    min-height: 34px;
+  }
+}
+@container pad (max-height:300px) {
+  .cm .cm-pad {
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    max-width: 600px;
+    gap: 6px 10px;
+    padding-inline: 8px;
+  }
+  .cm .cm-readout {
+    align-self: end;
+  }
+  .cm .cm-readout input,
+  .cm .cm-readout input::placeholder {
+    font-size: clamp(13px, 4.1cqw, 20px);
+    min-height: 25px;
+  }
+  .cm .cm-pad-actions {
+    grid-template-columns: 1fr;
+    align-self: start;
+    gap: 0;
+  }
+  .cm button.cm-dial {
+    width: 100%;
+    font-size: 14px;
+    min-height: 34px;
+    padding: 3px;
+  }
+  .cm .cm-keys {
+    grid-column: 2;
+    grid-row: 1/3;
+    gap: 3px;
+  }
+  .cm .cm-keys button {
+    font-size: 18px;
+  }
+  .cm .cm-keys button:last-child svg {
+    height: 18px;
+  }
+}
+@media (max-height: 475px) {
+  .cm .cm-service:has(.cm-pad) .cm-line {
+    padding-block: 2px;
+  }
+  .cm .cm-service:has(.cm-pad) .cm-line h2 {
+    display: none;
+  }
+  .cm .cm-service:has(.cm-pad) .cm-segment {
+    margin-block: 2px;
+    padding: 1px;
+  }
+  .cm .cm-service:has(.cm-pad) .cm-segment button {
+    min-height: 31px;
+    padding: 3px;
+  }
+  .cm .cm-service:has(.cm-pad) .cm-line :is(button, select) {
+    min-height: 32px;
+    height: 32px;
+    padding-block: 2px;
+  }
+}
+.cm .cm-start-sms {
+  margin: 14px var(--pad) 0;
+  flex: none;
+}
+.cm .cm-conversations > p.cm-explain {
+  margin: 10px var(--pad) 0;
+}
+.cm .cm-recipient {
+  display: grid;
+  gap: 10px;
+  padding: 14px var(--pad);
+  border-bottom: 1px solid var(--edge);
+}
+.cm .cm-recipient label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dim);
+}
+.cm .cm-recipient input {
+  min-width: 0;
+  flex: 1;
+}
+.cm .cm-select-peer .cm-chat-head .cm-back {
+  display: inline-flex;
+}
+.cm .cm-select-peer h3 {
+  margin: 14px var(--pad);
+  font-size: 14px;
+  color: var(--dim);
+}
+.cm p.cm-start-info {
+  margin: 22px auto;
+  text-align: center;
+  font-size: 13px;
+  color: var(--dim);
+}
+.cm button.cm-part {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.cm .cm-part span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.cm .cm-part small {
+  white-space: nowrap;
+}
+.cm .cm-part svg {
+  flex: none;
+}
+
+@container pad (max-height:300px) and (max-width:400px) {
+  .cm .cm-keys button {
+    max-height: calc(17cqw - 6px);
+  }
+}
+.cm .cm-recipient label {
+  text-align: left;
+  flex-direction: row;
+  gap: 8px;
+}
+.cm .cm-recipient input {
+  font-size: 16px;
+}
+.cm .cm-recipient :is(small, label) {
+  align-self: center;
+}
+.cm .cm-recipient .cm-main {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cm .cm-select-peer .cm-person strong,
+.cm .cm-select-peer .cm-person small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cm .cm-pad .cm-readout input {
+  text-overflow: clip;
+}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StanleyDApps · Web Push</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 0%,#162f49 0,transparent 58%),#080f18;color:#eaf3ff;font:16px/1.55 system-ui,sans-serif}
+main{max-width:28rem;width:100%}header{font-size:.87rem;letter-spacing:.06em;display:flex;gap:.75rem;align-items:center}
+svg{color:#6de2d7;width:2rem;height:2rem}h1{line-height:1.18;letter-spacing:-.035em;margin:2rem 0 1rem;font-size:clamp(1.75rem,6vw,2.6rem)}
+p{color:#b5c8dd}button,a{background:#80e1d6;font:inherit;font-weight:650;display:block;text-align:center;width:100%;padding:14px;border:0;border-radius:14px;text-decoration:none;color:#072326;cursor:pointer}button:disabled{opacity:.6}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}#off{background:transparent;color:#dfebff;border:1px solid #455974;margin-top:12px}small{color:#b4c8e0;display:block;margin-top:20px}[hidden]{display:none}</style></head>
+<body><main><header><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-32 16 16)"/><circle cx="25" cy="6" r="2" fill="currentColor"/></svg>StanleyDApps</header>
+<h1 id="title">Web Push</h1><p role="status" id="status"></p><button id="link" hidden></button><a id="open" hidden></a><button id="off" hidden></button><small id="hint"></small></main><script src="./wake.js"></script></body></html>

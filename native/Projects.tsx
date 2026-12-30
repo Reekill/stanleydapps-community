@@ -1,3 +1,4 @@
+import {Browse,Fold} from "./Browse";
 import { t, ru } from "./i18n";
 import { useState } from "react";
 import { FolderKanban, Plus, ChevronRight, Pencil, Trash2 } from "lucide-react";
@@ -84,10 +85,16 @@ export function Projects({
         )}
         {!services.length && add}
       </section>
-      {groups.map((p) => {
+      <Browse rows={groups.filter(p=>p.id||services.some(s=>!s.project))} ru={ru()} label={p=>p.name} title={ru()?"Проект, сервис или VPS":"Project, service or VPS"}
+      search={p=>[p.name,...services.filter(s=>(s.project||"")===p.id).map(s=>s.name+" "+s.host)].join(" ")}
+      facets={[[ru()?"Состояние":"State",p=>{
+        const rows=services.filter(s=>(s.project||"")===p.id)
+        return !rows.length?(ru()?"Пустые":"Empty"):rows.some(s=>!["Paused","Healthy"].includes(s.state))?t("Attention"):rows.every(s=>s.paused)?t("Paused"):t("Healthy")
+      }]]}>
+      {slice=><div className={projects.length>2?"br-stack":""}>{slice.map((p) => {
         const rows = services.filter((s) => (s.project || "") === p.id);
         if (!p.id && !rows.length) return null;
-        return (
+        const body= (
           <section key={p.id} className="panel">
             <div className="line">
               <div className="grow">
@@ -147,7 +154,7 @@ export function Projects({
                 {t("Choose Move next to a service below to assign it here.")}
               </p>
             )}
-            {rows.map((s) => (
+            <Browse<Service> rows={rows} title={ru()?"Поиск в проекте":"Find in project"} ru={ru()} search={s=>s.name+" "+s.host} facets={[["VPS",s=>s.host],[ru()?"Статус":"Status",s=>t(s.state)]]}>{subset=>subset.map((s) => (
               <div key={s.id}>
                 <div className="row">
                   <button
@@ -207,10 +214,11 @@ export function Projects({
                   </form>
                 )}
               </div>
-            ))}
+            ))}</Browse>
           </section>
         );
-      })}
+        return projects.length<=2?body:<Fold key={p.id} summary={<><FolderKanban/><span>{p.id?p.name:t("Unassigned")}<small>{[...new Set(rows.map(s=>s.host))].join(", ")||(ru()?"Нет сервисов":"No services")}</small></span><b className="br-focus">{rows.filter(s=>s.state==="Healthy").length} / {rows.length}</b></>}>{body}</Fold>
+      })}</div>}</Browse>
     </>
   );
 }

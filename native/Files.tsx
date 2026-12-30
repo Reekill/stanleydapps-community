@@ -1,3 +1,4 @@
+import { Browse,fileKind } from "./Browse";
 import { Drive, FileProgress } from "./Drive";
 import { ru, t } from "./i18n";
 import { open as pickFile } from "@tauri-apps/plugin-dialog";
@@ -246,7 +247,7 @@ function StoredFiles({ remote }: { remote: boolean }) {
             <Upload />
             {t("Upload file")}
           </button>
-          {list.files.map((f) => (
+          <Browse rows={list.files} ru={ru()} label={f=>f.name} title={ru()?"Поиск файлов":"Find files"} search={f=>f.name} facets={[[ru()?"Тип":"Type",f=>fileKind(f,ru())]]}>{slice=>slice.map((f) => (
             <div key={f.id}>
               <div className="row">
                 <FileText />
@@ -379,7 +380,7 @@ function StoredFiles({ remote }: { remote: boolean }) {
                 </section>
               )}
             </div>
-          ))}
+          ))}</Browse>
         </>
       )}
       {!busy && status && <p role={failed ? "alert" : "status"}>{t(status)}</p>}

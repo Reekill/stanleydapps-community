@@ -1,3 +1,4 @@
+import { Browse,fileKind } from "./Browse";
 import { persist } from "./preferences";
 import { useDeviceBack } from "./deviceBack";
 import { useEffect, useRef, useState } from "react";
@@ -497,8 +498,10 @@ export function Drive({
               : l("This folder is empty", "Папка пуста")}
           </p>
         )}
-        <div className={grid ? "ditems gridview" : "ditems"}>
-          {items.map((r) => (
+        <Browse<any> key={region+":"+parent} rows={items} ru={ru} size={grid?12:10} title={l("Folder contents","Содержимое папки")} scope={query+sort}
+        facets={[[l("Type","Тип"),r=>fileKind(r,ru)],[l("Size","Размер"),r=>r.isDir?l("Folder","Папка"):r.size<1048576?"< 1 MB":r.size<10485760?"1–10 MB":"> 10 MB"]]}>
+        {slice=><div className={grid ? "ditems gridview" : "ditems"}>
+          {slice.map((r) => (
             <div key={r.path || r.id}>
               <button
                 onClick={() =>
@@ -533,7 +536,7 @@ export function Drive({
               </button>
             </div>
           ))}
-        </div>
+        </div>}</Browse>
       </fieldset>
       <dialog
         ref={dialog}

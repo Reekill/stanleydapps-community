@@ -35,6 +35,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - run: node test/actions.mjs
+      - run: node test/browse.mjs
+      - run: node test/communications.mjs
+      - run: npm ci --ignore-scripts
+        working-directory: communications
+      - run: npm test
+        working-directory: communications
       - run: node test/check-updates.mjs
       - run: docker compose up --build -d --wait
       - run: curl -fsS http://127.0.0.1:8787/healthz

@@ -1,8 +1,9 @@
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronRight, Phone, type LucideIcon } from "lucide-react";
 import "./directory.css";
 
 type Entry = {key:string; label:string; icon:LucideIcon; run:()=>void};
 const hints:Record<string,[number,string,string]>={
+ phone:[0,"Звонки, почта и SMS","Calls, mail and SMS"],
  projects:[0,"Проекты и рабочие файлы","Projects and work files"],
  overview:[0,"Состояние сервисов","Service status"],
  monitor:[0,"Доступность и задержки","Availability and latency"],
@@ -24,7 +25,8 @@ const hints:Record<string,[number,string,string]>={
  assist:[2,"Открыть приложение помощника","Open the assistant app"],
  settings:[2,"Язык, меню и параметры","Language, navigation and preferences"]
 };
-export function Directory({items,ru,custom=false}:{items:Entry[],ru:boolean,custom?:boolean}){
+export function Directory({items,ru,custom=false,phone=false}:{items:Entry[],ru:boolean,custom?:boolean,phone?:boolean}){
+ if(phone) items=[{key:"phone",label:ru?"Телефон":"Phone",icon:Phone,run:()=>window.dispatchEvent(new Event("open-phone"))},...items];
  const groups=custom?[""]:(ru?["Работа","Данные","Подключения и настройки"]:["Workspace","Data","Connections and settings"]);
  return <div className="directory">
  {groups.map((label,index)=>{

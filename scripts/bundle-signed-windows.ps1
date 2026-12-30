@@ -17,7 +17,10 @@ if(!$extractor){throw 'Install WiX 3 dark.exe for verification'}
 function Test-CommunitySignature([string]$Path){
   $sig=Get-AuthenticodeSignature -LiteralPath $Path
   if($sig.SignerCertificate.Thumbprint -ne $Thumbprint){throw "Wrong signer on $Path"}
-  if($sig.Status -eq 'Valid'){return}
+  if($sig.Status -eq 'Valid'){
+    if(!$AllowTestCertificate -and !$sig.TimeStamperCertificate){throw "Missing trusted timestamp on $Path"}
+    return
+  }
   if(!$AllowTestCertificate -or $sig.Status -notin 'UnknownError','NotTrusted' -or $cert.Subject -ne $cert.Issuer){
     throw "Unverified Authenticode signature on $Path ($($sig.Status))"
   }
@@ -31,7 +34,16 @@ Push-Location $root
 $temp=Join-Path ([IO.Path]::GetTempPath()) ("community-wix-"+[guid]::NewGuid())
 try {
   $null=New-Item -ItemType Directory -Path $temp
-  $config=@{bundle=@{windows=@{signCommand=@{cmd=$tool;args=@('sign','/fd','SHA256','/s','My','/sha1',$Thumbprint,'%1')}}}}
+  $signArgs=@('sign','/fd','SHA256','/s','My','/sha1',$Thumbprint)
+  if(!$AllowTestCertificate){
+    $tsa=$env:SDA_TIMESTAMP_URL -as [uri]
+    if(!$tsa -or !$tsa.IsAbsoluteUri -or $tsa.Scheme -notin 'http','https' -or $tsa.UserInfo -or $tsa.Fragment){
+      throw 'Set SDA_TIMESTAMP_URL to the RFC 3161 endpoint provided by your signing provider'
+    }
+    if($cert.Subject -eq $cert.Issuer){throw 'Self-signed certificates are only supported in test builds'}
+    $signArgs+=@('/tr',$tsa.AbsoluteUri,'/td','SHA256')
+  }
+  $config=@{bundle=@{windows=@{signCommand=@{cmd=$tool;args=($signArgs+@('%1'))}}}}
   if($Channel -eq 'direct'){$config.plugins=(Get-Content src-tauri/direct.conf.json -Raw|ConvertFrom-Json).plugins}
   $config|ConvertTo-Json -Depth 12|Set-Content "$temp/sign.json" -Encoding utf8NoBOM
   $version=(Get-Content src-tauri/tauri.conf.json -Raw|ConvertFrom-Json).version

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.7 · preview
+
+- Browse projects and files with compact filters and dialogs.
+- Connect an optional self-hosted communications gateway for mail and calls. SMS and external calls require a compatible provider.
+- Restore Android background reception after unlock. Retry pending alerts, acknowledge native and browser notifications, and renew eligible Web Push subscriptions.
+- Keep desktop and Android update packages on the signed direct-download channel.
+
 ## 0.6.0 · local candidate
 
 - Add project-scoped permissions and revocable agent keys for Claude Code and Codex. Existing service monitoring keys stay read-only.

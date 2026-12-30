@@ -1,3 +1,4 @@
+mod communications;
 mod updates;
 mod preferences;
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -188,6 +189,9 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
         .icon(app.default_window_icon().unwrap().clone())
         .menu(&menu)
         .on_menu_event(|app, event| match event.id.as_ref() {
+            #[cfg(windows)]
+            "open" => communications::reopen(app),
+            #[cfg(not(windows))]
             "open" => {
                 if let Some(w) = app.get_webview_window("main") {
                     let _ = w.unminimize();
@@ -203,7 +207,24 @@ fn tray(app: &tauri::App) -> tauri::Result<()> {
 }
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let context = tauri::generate_context!();
+    #[cfg(windows)]
+    let context = {
+        let mut c=context;
+        if communications::starting_hidden() {
+            let w=&mut c.config_mut().app.windows[0];
+            w.visible=false;
+            w.focus=false;
+        }
+        c
+    };
     let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+    #[cfg(desktop)]
+    #[cfg(windows)]
+    if let Some(arg)=std::env::args().nth(1).filter(|arg|matches!(arg.as_str(),"--link-communications"|"--check-communications")){
+        println!("{}",communications::check_device(arg=="--link-communications"));
+        return;
+    }
     #[cfg(desktop)]
     if std::env::args().nth(1).as_deref() == Some("--mcp") {
         let base = dirs::data_dir().expect("User data directory missing");
@@ -219,7 +240,9 @@ pub fn run() {
         }
         return;
     }
-    let builder = tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(windows)] let builder=builder.plugin(tauri_plugin_single_instance::init(|app,_,_|communications::reopen(app)));
+    let builder=builder.manage(communications::Hub::default())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init());
@@ -241,11 +264,12 @@ pub fn run() {
     #[cfg(desktop)]
     let builder = builder.on_window_event(|window, event| {
         if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+            #[cfg(windows)] if communications::keep(window.app_handle())&&!communications::talking(window.app_handle()){return}
             api.prevent_close();
             let _ = window.hide();
         }
     });
-    builder
+    let builder=builder
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
@@ -279,6 +303,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            communications::communications,
             preferences::ui_preferences,
             desk,
             share_text,
@@ -286,6 +311,9 @@ pub fn run() {
             publish_backup,
             updates::updates
         ])
-        .run(tauri::generate_context!())
-        .expect("Community could not open")
+        .build(context).expect("Application initialization failed");
+    #[cfg(windows)]
+    builder.run(communications::lifecycle);
+    #[cfg(not(windows))]
+    builder.run(|_,_|{});
 }

@@ -17,6 +17,61 @@ class UpdateArgs { lateinit var version: String }
 
 @TauriPlugin
 class CommunitySharePlugin(private val host: Activity) : Plugin(host) {
+    private val reception by lazy { ReceptionBridge(host) }
+
+    // The system grants read access only to the number the user selects.
+    @Command
+    fun pickPhone(invoke: Invoke) {
+        try {
+            val pick = Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)
+            startActivityForResult(invoke, pick, "phoneResult")
+        } catch (_: Exception) { invoke.reject("Phone picker unavailable") }
+    }
+
+    @app.tauri.annotation.ActivityCallback
+    fun phoneResult(invoke: Invoke, result: androidx.activity.result.ActivityResult) {
+        if (result.resultCode != Activity.RESULT_OK) {
+            invoke.resolve(JSObject())
+            return
+        }
+        try {
+            val uri = requireNotNull(result.data?.data)
+            require(uri.scheme == "content" && uri.authority == android.provider.ContactsContract.AUTHORITY)
+            val phone = android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER
+            val normalized = android.provider.ContactsContract.CommonDataKinds.Phone.NORMALIZED_NUMBER
+            val value = host.contentResolver.query(uri, arrayOf(phone, normalized), null, null, null)?.use {
+                check(it.moveToFirst())
+                val raw = it.getString(0).orEmpty()
+                val e164 = it.getString(1).orEmpty()
+                if (e164.matches(Regex("[+][1-9][0-9]{6,14}"))) e164 else raw
+            }.orEmpty()
+            require(value.length in 1..64 && value.matches(Regex("[+0-9() .-]+")))
+            val number = value.filter { it.isDigit() || it == '+' }
+            require(number.matches(Regex("[+]?[0-9]{1,15}")))
+            invoke.resolve(JSObject().apply { put("number", number) })
+        } catch (_: Exception) { invoke.reject("Cannot read this number") }
+    }
+    @Command
+    fun reception(invoke: Invoke) { reception.run(invoke) }
+
+    @Command
+    fun beginConversation(invoke: Invoke) {
+        try {
+            if (host.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                invoke.reject("Microphone permission required")
+                return
+            }
+            host.startForegroundService(android.content.Intent(host, ConversationService::class.java))
+            invoke.resolve(app.tauri.plugin.JSObject())
+        } catch (_: Exception) { invoke.reject("Could not start call service") }
+    }
+
+    @Command
+    fun endConversation(invoke: Invoke) {
+        host.stopService(android.content.Intent(host, ConversationService::class.java))
+        invoke.resolve(app.tauri.plugin.JSObject())
+    }
+
     @Command
     fun allowUpdate(invoke: Invoke) {
         try {

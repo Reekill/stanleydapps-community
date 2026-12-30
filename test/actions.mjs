@@ -117,12 +117,12 @@ try {
   const click = (name, root) => button(name, root).click();
   const text = (s) => page.getByText(s, { exact: false }).first().click();
   const nav = page.locator("nav button"),
-    more = page.locator(".directory-list button");
+    more = page.locator(".directory-list");
   async function go(i) {
-    if (i < 4) await nav.nth(i).click();
+    if (typeof i === "number") await nav.nth(i).click();
     else {
       await nav.nth(4).click();
-      await more.nth(i - 4).click();
+      await more.getByRole("button", { name: i, exact: true }).click();
     }
   }
   const dlg = page.locator("dialog[open]");
@@ -194,7 +194,7 @@ try {
       assert.ok(boxes[0][3] < boxes[1][2] && boxes[1][3] < boxes[2][2]);
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await go(12);
+    await go(/^(Settings|Настройки)$/);
     await click(lang === "en" ? "Русский" : "English");
     await go(3);
     await progress.waitFor({ state: "hidden" });
@@ -273,7 +273,7 @@ try {
   await click("Disconnect S3");
   await page.locator("[name=secret]").waitFor();
   assert.equal(await page.locator("[name=secret]").inputValue(), "");
-  await go(12);
+  await go(/^(Settings|Настройки)$/);
   for (const [idx, v] of ["60", "5", "30"].entries())
     await page.locator(".prefs select").nth(idx).selectOption(v);
   await page.waitForFunction(
@@ -281,7 +281,7 @@ try {
   );
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await go(12);
+  await go(/^(Settings|Настройки)$/);
   assert.deepEqual(
     await page
       .locator(".prefs select")
@@ -335,7 +335,7 @@ try {
   await click("Pause checks");
   await page.locator("main form button.primary").click();
   await get("host-pause");
-  await go(4);
+  await go("Sequences");
   await click("Start checklist");
   await get("start");
   await click("Complete step");
@@ -348,18 +348,18 @@ try {
   await click("Complete step");
   await click("Verify latest check");
   await get("finish");
-  await go(7);
+  await go("Reports");
   await page.locator(".panel textarea").fill("demo draft");
   await click("Save to Files");
   await get("files");
   await click("Copy");
   await page.waitForFunction(() => window.copy === "demo draft");
-  await go(11);
+  await go("Connections");
   await click("Create key");
   await get("reader");
   await dlg.locator("textarea").waitFor();
   await click("Close", dlg);
-  await go(10);
+  await go("Integrations");
   await click("Phone Center");
   await fill("origin", "https://example.invalid");
   await fill("token", "example-only");
@@ -369,7 +369,7 @@ try {
   await page.locator(".review .danger").click();
   await page.waitForFunction(() => window.confirmed === "test");
 
-  await go(8);
+  await go("Backups");
   await page.evaluate(() => {
     const bridge = window.__TAURI_INTERNALS__,
       prev = bridge.invoke;

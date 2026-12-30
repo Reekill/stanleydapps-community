@@ -24,6 +24,8 @@ try {
     const p = await browser.newPage({
       viewport: { width, height: 812 },
       locale: language,
+      // Match the enabled Tauri notification fixture even in headless Chromium.
+      permissions: ["notifications"],
       ...(width === 1280
         ? {
             userAgent:
@@ -626,7 +628,7 @@ try {
         "forward bytes, draft, missing file, fixed keypad, PCM, delayed hangup, contacts, new international SMS and cancellation OK",
       );
     } catch (e) {
-      console.log(errors);
+      console.log(errors, width, await p.evaluate(() => ({permission: Notification.permission, operations: window.ops?.map(([op]) => op), invalid: Array.from(document.querySelectorAll('dialog :invalid'), x => x.name)})));
       await shot("error");
       throw e;
     } finally {
